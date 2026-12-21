@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import shutil
@@ -30,6 +31,14 @@ def _run(vault: Path, *args: str) -> subprocess.CompletedProcess[str]:
         capture_output=True,
         text=True,
     )
+
+
+def _datar_padroes_de_hoje(vault: Path) -> None:
+    """O kit envelhece no repositório; o teste mede uma cópia recém-datada."""
+    hoje = f"data: {dt.date.today().isoformat()}"
+    for nota in (vault / "padroes").glob("*.md"):
+        texto = nota.read_text(encoding="utf-8")
+        nota.write_text(re.sub(r"^data: \d{4}-\d{2}-\d{2}$", hoje, texto, flags=re.M), encoding="utf-8")
 
 
 class CerebroKitTest(unittest.TestCase):
@@ -235,6 +244,7 @@ class DiagnosticoEstruturadoTest(unittest.TestCase):
         return json.loads(r.stdout)
 
     def test_json_traz_resumo_e_itens(self) -> None:
+        _datar_padroes_de_hoje(self.vault)
         d = self._json()
         self.assertEqual(d["codigo_de_saida"], 0)
         self.assertEqual(d["itens"], [])
@@ -312,6 +322,7 @@ class EstagnacaoTest(unittest.TestCase):
         return [i["codigo"] for i in d["itens"]]
 
     def test_kit_comeca_sem_estagnacao(self) -> None:
+        _datar_padroes_de_hoje(self.vault)
         self.assertEqual(self._codigos(), [])
 
     def test_candidato_velho_aparece(self) -> None:
