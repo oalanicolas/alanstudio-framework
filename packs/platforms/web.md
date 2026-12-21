@@ -138,6 +138,13 @@ não exige adotar o runtime do fornecedor. [Origem](../../references/sources.md#
     cargas: mips de cabeça para baixo, nível 0 certo. Prova: suje o estado antes e durante a
     codificação e compare o hash de cada nível com uma codificação limpa. Defeito intermitente
     se prova com N cargas repetidas, não com uma captura.
+  - Em pipelines AVIF + recompressão em bloco na GPU (BC7/BC5/ASTC): mapas escalares lidos de
+    um único canal (roughness/AO) vão em AVIF monocromático 4:0:0 (`--yuv 400`), mapas de
+    normais em AVIF 4:4:4 com matriz identidade (`--yuv 444 --cicp 2/2/0`), e normais cujo
+    canal azul guarda máscara ou cavidade (`|B - sqrt(1 - X² - Y²)|` relevante) sobem em RGBA8
+    sem BC5. No `MeshoptEncoder.encodeFilterOct`, o filtro WASM lê 4 floats (16 bytes) por
+    vértice: preencha `NORMAL` (`VEC3`, 3 floats) com um 4º float zero antes de codificar e
+    verifique norma unitária e coerência com a normal geométrica após decodificar.
   - Música comprimida e tocada por streaming (`<audio>` ligado ao grafo) ou decodificada
     sob demanda; decodificar toda a trilha no boot custa dezenas de MB de PCM. Um
     formato por navegador; a mesma música sob duas chaves baixa e decodifica duas vezes.
