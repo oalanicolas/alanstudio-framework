@@ -10408,6 +10408,20 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         for relative in ("references/routing.md", "commands/craft.md", "scripts/game.py"):
             self.assertTrue((Path(argv[7]) / relative).is_file(), relative)
 
+    def test_the_skill_fix_replaces_a_link_that_broke_when_the_framework_moved(self):
+        folder = self.root / ".claude/skills/game-dev"
+        folder.parent.mkdir(parents=True)
+        for broken in (folder, folder / "SKILL.md"):
+            with self.subTest(broken=broken.name):
+                if folder.is_symlink():
+                    folder.unlink()
+                broken.parent.mkdir(exist_ok=True)
+                broken.symlink_to(self.root / "lugar-antigo")
+                fix = {check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["fix"]
+                run = subprocess.run(["/bin/sh", "-c", fix], capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertEqual({check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["status"], "ok")
+
     def test_the_skill_fix_targets_the_host_that_exists(self):
         (self.root / ".claude").mkdir()
         fix = {check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["fix"]

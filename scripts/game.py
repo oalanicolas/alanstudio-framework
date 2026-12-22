@@ -8580,10 +8580,12 @@ def skill_install_fix(stale, source):
     paths = [Path(item["path"]) for item in stale]
     target = next((path for path in paths if path.parents[2].is_dir()), paths[0])
     folder = target.parent
+    # Vínculo quebrado ocupa o nome: só ele é trocado à força, nunca arquivo ou pasta de verdade.
     if folder.is_dir():
-        return f"cp {shlex.quote(str(source))} {shlex.quote(str(target))}"
-    return (f"mkdir -p {shlex.quote(str(folder.parent))} && "
-            f"ln -s {shlex.quote(str(source.parent))} {shlex.quote(str(folder))}")
+        tool = "ln -sf" if target.is_symlink() else "cp"
+        return f"{tool} {shlex.quote(str(source))} {shlex.quote(str(target))}"
+    return (f"mkdir -p {shlex.quote(str(folder.parent))} && ln {'-sfn' if folder.is_symlink() else '-s'} "
+            f"{shlex.quote(str(source.parent))} {shlex.quote(str(folder))}")
 
 
 def skill_targets(root):
