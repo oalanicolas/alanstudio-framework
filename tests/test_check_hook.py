@@ -1,0 +1,78 @@
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@unittest.skipUnless(shutil.which("bash"), "o hook é um script bash")
+class StopHookTest(unittest.TestCase):
+    """O hook num repositório descartável, com um check.py falso: o verdadeiro rodaria esta suíte."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = Path(temp.name)
+        (self.repo / "scripts").mkdir()
+        (self.repo / "scripts/check.py").write_text(
+            "import pathlib, sys\n"
+            "log = pathlib.Path('.git/rodadas'); log.write_text((log.read_text() if log.exists() else '') + 'x')\n"
+            "print('FAIL: exemplo'); sys.exit(1 if 'quebrado' in pathlib.Path('a.txt').read_text() else 0)\n")
+        (self.repo / "a.txt").write_text("base\n")
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "base")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True, text=True).stdout
+
+    def stop(self, remote="true"):
+        env = {**os.environ, "CLAUDE_PROJECT_DIR": str(self.repo), "CLAUDE_CODE_REMOTE": remote}
+        return subprocess.run(["bash", str(ROOT / ".claude/hooks/on-stop.sh")], cwd=self.repo, env=env,
+                              capture_output=True, text=True, stdin=subprocess.DEVNULL)
+
+    def rounds(self):
+        log = self.repo / ".git/rodadas"
+        return len(log.read_text()) if log.exists() else 0
+
+    def test_runs_only_in_the_cloud_and_only_when_the_content_changed(self):
+        self.assertEqual((self.stop().returncode, self.rounds()), (0, 0))
+        (self.repo / "a.txt").write_text("quebrado\n")
+        self.assertEqual((self.stop(remote="").returncode, self.rounds()), (0, 0))
+        (self.repo / "a.txt").write_text("outro\n")
+        self.assertEqual((self.stop().returncode, self.rounds()), (0, 1))
+        status = self.git("status", "--porcelain")
+        self.git("add", "-A")
+        self.assertEqual((self.stop().returncode, self.rounds()), (0, 1), "stage não muda o conteúdo")
+        self.assertEqual(status, " M a.txt\n", "o hook não pode mexer no index de quem trabalha")
+
+    def test_failure_goes_back_to_claude_and_never_holds_the_session_forever(self):
+        (self.repo / "a.txt").write_text("quebrado 0\n")
+        first = self.stop()
+        self.assertEqual(first.returncode, 2)
+        self.assertIn("FAIL: exemplo", first.stderr)
+        self.assertTrue(first.stdout.strip())
+        same = self.stop()
+        self.assertEqual((same.returncode, self.rounds()), (0, 1))
+        self.assertIn("nada mudou", json.loads(same.stdout)["systemMessage"])
+        codes = []
+        for attempt in (1, 2, 3):
+            (self.repo / "a.txt").write_text(f"quebrado {attempt}\n")
+            last = self.stop()
+            codes.append(last.returncode)
+        self.assertEqual(codes, [2, 2, 0])
+        self.assertIn("três correções", json.loads(last.stdout)["systemMessage"])
+
+    def test_the_project_settings_point_at_the_hook(self):
+        settings = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
+        hook = settings["hooks"]["Stop"][0]["hooks"][0]
+        self.assertTrue(Path(hook["args"][0].replace("${CLAUDE_PROJECT_DIR}", str(ROOT))).is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

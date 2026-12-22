@@ -6,15 +6,15 @@ Vale para editar **este repositório**. Para criar, mudar ou avaliar um jogo, si
 ## Comandos
 
 ```sh
-python3 -m unittest discover -s tests -t tests                 # suíte inteira, cerca de 3 min
+python3 scripts/check.py                                       # gate anti-slop e suíte inteira, em paralelo
 python3 -m unittest tests.test_commands                        # um arquivo
 python3 -m unittest tests.test_game.HarnessTest.<nome_do_teste>  # um teste
-python3 scripts/slop_gate.py                                   # gate anti-slop, o mesmo do CI
 (cd assets/starters/canvas-arcade && npm test)                 # só se o starter mudou; pede Node 20+
 ```
 
-Rode os testes do que mudou enquanto trabalha e a suíte inteira uma vez, no fim: ela é
-lenta e repetir teste verde não acrescenta prova. Mudança arriscada no harness pede mais.
+Rode os testes do que mudou enquanto trabalha e o `check.py` uma vez, no fim: repetir teste
+verde não acrescenta prova. Mudança arriscada no harness pede mais. Em sessão na nuvem, um
+hook roda o `check.py` ao encerrar o turno se algum arquivo mudou.
 A suíte usa só a biblioteca padrão do Python; não há dependência para instalar.
 
 ## O que o código não deixa óbvio
@@ -34,6 +34,10 @@ A suíte usa só a biblioteca padrão do Python; não há dependência para inst
   que levou ao fechamento do PR #6; o gate mede parte disso.
 - **Skills do cérebro** vivem em `assets/cerebro/genealogia-jogos/.agents/skills/`;
   `.claude/skills/` ao lado só tem vínculos para elas.
+
+- **Comando sem volta é bloqueado** em `.claude/settings.json` (descartar trabalho, forçar push,
+  mesclar PR), porque ninguém está olhando numa sessão longa. Se um bloqueio atrapalhar, diga
+  qual; não procure outra forma de fazer o mesmo.
 
 ## Antes de concluir
 

@@ -1,7 +1,7 @@
 # Handoff — contrato para a próxima sessão
 
 **Branch:** `main`. **HEAD:** ver `git log -1`.
-**Suítes no HEAD:** `python3 -m unittest discover -s tests -t tests` e
+**Suítes no HEAD:** `python3 scripts/check.py` (gate e suíte, em paralelo) e
 `cd assets/starters/canvas-arcade && npm test` precisam passar.
 
 O resumo que o agente carrega sozinho é o [`AGENTS.md`](AGENTS.md); aqui fica o detalhe.
@@ -135,9 +135,8 @@ no próprio PR.
 
 ```sh
 git -C <repo> checkout main && git pull
-python3 -m unittest discover -s tests -t tests
-cd assets/starters/canvas-arcade && npm test
-python3 scripts/slop_gate.py
+python3 scripts/check.py
+(cd assets/starters/canvas-arcade && npm test)
 ```
 
 Um salto por vez, commit descritivo, e a prova de execução junto.
