@@ -27,7 +27,8 @@ Examine as barreiras que o jogo realmente cria:
   ajustáveis; jogo completável com uma das mãos quando isso for viável no gênero.
 - **Visão:** nenhum estado dependente exclusivamente de cor — forma, ícone,
   posição ou texto acompanham; contraste verificado no pior caso da cena, não em
-  fundo neutro; escala de interface e de texto; foco visível na navegação.
+  fundo neutro; escala de interface e de texto; foco visível na navegação
+  (`:focus-visible` na Web).
 - **Audição:** legenda ou indicador visual para toda informação que hoje só existe
   no som, incluindo aviso de ameaça fora da tela; nomes de quem fala em diálogo;
   o jogo permanece completável com o áudio desligado. No starter a coleta e a
@@ -74,15 +75,11 @@ de estado: a composição fora do combate não prova a composição durante a on
 `access <projeto>` lê as opções que o código declara (highContrast,
 reducedMotion, captions, remapeamento, uiScale, preset de uma mão,
 assistência, velocidade da partida, tinta estável, região viva e
-pulso no aparelho). Se a casca declara `:focus-visible`, o `access`
-nomeia o foco que esta receita já pede. Outline no disco não é
-sessão com o teclado. Sem chave `focus`. `verified` é sempre falso: chave no fonte não é sessão
+pulso no aparelho). `verified` é sempre falso: chave no fonte não é sessão
 com o modo ativo. O starter `canvas-arcade` expõe `assist`, `gameSpeed` e o remapeamento
 das seis ações do teclado na página; a tabela `#commands`
 nomeia as teclas vigentes e mantém toque e controle no
-sufixo. Se o disco declara `paintCommands`, o `access` nomeia as teclas que a tabela já lista.
-Tabela no disco não é sessão. Sem chave `commands`.
-Se a porta lê a legenda que o mixer ainda guarda, o `access` nomeia a legenda que a porta já lê. Texto no disco não é sessão. Sem chave `caption`. Se a pesquisa recusa que acessibilidade seja gate de certificação, o `access` nomeia a certificação que a pesquisa já recusa. Opção no disco não é certificação. Sem chave `certificação`.
+sufixo.
 Declara em
 `docs/access.md` o que o recorte não atende. O aviso do primeiro ciclo
 nomeia teclado (ou o remapeamento vigente), toque e controle juntos.
@@ -109,8 +106,7 @@ do primeiro ciclo continua teclado até o gesto. Depois do
 tap a porta e o fim não chamam o avanço de cima.
 O overlay e a casca da página seguem `uiScale` e as legendas vencem a cortina no stub. Estilhaço no
 x do corpo, no alcance do telegraph, vira `perigo à frente` na região viva
-junto da última legenda. Se o live anuncia o perigo à frente, o `access` nomeia o perigo que o live já anuncia.
-Texto no DOM não é sessão. Sem chave `threat`. Na porta o canvas também marca a mostra no
+junto da última legenda. Na porta o canvas também marca a mostra no
 trilho — o mesmo aviso do campo. Texto no DOM não é sessão. A pausa entra como `pausado` só quando o
 overlay diz Pausado — no fim a cortina do over vence; na porta a
 placa nem nasce. Com a cortina no campo, nomeia o placar e o
@@ -153,9 +149,7 @@ ciclo que o canvas já pinta; no fim a linha some. Texto no DOM
 não é sessão observada. `npm run contrast` amostra
 pixels do stub depois do `draw()` além dos pares hex e, em cinza, conta
 o que só o orbe ou só o estilhaço pinta — relata, não aprova,
-e não substitui o dispositivo. Se o `tools/contrast.*` amostra o
-stub, o `access` nomeia o contraste. Stub no disco não é
-sessão com o modo ativo. Sem chave `contrast`.
+e não substitui o dispositivo.
 
 Prova: uma sessão completa com cada modo ativado, o jogo terminado sem áudio,
 verificação de contraste na cena de pior caso, remapeamento aplicado e

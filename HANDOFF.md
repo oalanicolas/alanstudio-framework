@@ -4,6 +4,8 @@
 **Suítes no HEAD:** `python3 -m unittest discover -s tests -t tests` e
 `cd assets/starters/canvas-arcade && npm test` precisam passar.
 
+O resumo que o agente carrega sozinho é o [`AGENTS.md`](AGENTS.md); aqui fica o detalhe.
+
 Inspecione o working tree **antes** de confiar neste texto. Se algo aqui
 estiver velho, corrija aqui — este arquivo é o contrato, e um contrato
 desatualizado orienta a sessão seguinte a repetir o que já foi encerrado.
@@ -115,12 +117,14 @@ no próprio PR.
 
 ## O que está aberto
 
-1. **287 frases-molde em `scripts/`** e **476 seções** em `adoption.md`.
-   Consolidar em poucos contratos claros, com a suíte como rede.
+1. **158 frases-molde em `scripts/`**, quase todas nas mais de cem funções `*_source()`
+   de `scripts/game.py`, que saem no campo `scope` de cada comando. Consolidar em poucos
+   contratos claros, com a suíte como rede. Documentação e comentários já foram podados;
+   o limite do gate continua em 287 e pode descer com `--update`.
 2. **Curadoria dos packs.** A frase de abertura do starter está repetida nos
    23 gêneros. Falta delimitar versões contempladas, data de revisão e limites
    conhecidos. Comece pelos packs que o estúdio usa.
-3. **Carregamento sob demanda dos packs.** Hoje são 41 arquivos e ~110 KB; a
+3. **Carregamento sob demanda dos packs.** Hoje são 41 arquivos e ~150 KB; a
    prioridade é selecionar o pertinente, não transportar.
 4. **Gênero não é inferido.** `context` seleciona plataforma e escala sozinho,
    mas o gênero exige `--genre`.

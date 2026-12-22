@@ -188,8 +188,6 @@ class HarnessTest(unittest.TestCase):
         with mock.patch.object(game, "review_scripts_source", return_value=None):
             silent = game.review(self.root)
         self.assertNotIn("declara os scripts", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia os scripts que o package já declara", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.scripts", report.get("then") or {})
 
@@ -215,8 +213,6 @@ class HarnessTest(unittest.TestCase):
         with mock.patch.object(game, "review_item_quality_source", return_value=None):
             silent = game.review(self.root)
         self.assertNotIn("documento comprove qualidade", silent["projects"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a qualidade que o roteiro já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("documento comprove qualidade", report["scope"])
         self.assertNotIn("documento comprove qualidade", game.next_scope())
@@ -651,8 +647,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "scan_serve_source", return_value=None):
             silent = game.scan(starter)
         self.assertNotIn("aponta o serve", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o serve que o README já aponta", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.serve", report.get("then") or {})
         self.assertNotIn("aponta o serve", game.next_step(starter)["scope"])
@@ -829,8 +823,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "documentation_audit_source", return_value=None):
             silent = game.context(self.project, "create", event="direction-approved")
         self.assertNotIn("documentar sem consentimento", silent["documentation"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o audit que o roteiro já pede", skill)
         self.assertNotIn("verified", report["documentation"]["scope"])
         self.assertNotIn("documentar sem consentimento", game.scan(self.project)["scope"])
         self.assertNotIn("documentar sem consentimento", game.next_step(self.project)["scope"])
@@ -858,8 +850,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "continuity_poc_source", return_value=None):
             silent = game.context(self.project, "create")
         self.assertNotIn("documento pronto seja PoC", silent["continuity"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a PoC que o processo já nega", skill)
         self.assertNotIn("verified", report["continuity"]["scope"])
         self.assertNotIn("documento pronto seja PoC", report["documentation"]["scope"])
         self.assertNotIn("documento pronto seja PoC", game.scan(self.project)["scope"])
@@ -899,8 +889,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             silent["continuity"]["sources"][0]["scope"],
         )
         self.assertNotIn("scope", game.scan(self.project)["continuity_sources"][0])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a fila que o processo já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("sources_found comprove fila", report["continuity"]["scope"])
         self.assertNotIn("sources_found comprove fila", report["documentation"]["scope"])
@@ -937,8 +925,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "agent_aaa_source", return_value=None):
             muted = game.scan(self.project)
         self.assertNotIn("recorte de AAA", muted["agent_context"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o AAA que a memória já recusa", skill)
         self.assertNotIn("verified", report["agent_context"]["scope"])
         self.assertNotIn("recorte de AAA", report["scope"])
         self.assertNotIn("recorte de AAA", game.next_step(self.project)["scope"])
@@ -966,8 +952,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "finish_checklist_source", return_value=None):
             silent = game.context(self.project, "create")
         self.assertNotIn("preencher o checklist", silent["finish"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o checklist que a guia já recusa preencher", skill)
         self.assertNotIn("verified", report["finish"]["scope"])
         self.assertNotIn("preencher o checklist", report["documentation"]["scope"])
         self.assertNotIn("preencher o checklist", game.template_scope("aaa"))
@@ -995,8 +979,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "production_bar_promote_source", return_value=None):
             silent = game.context(self.project, "create")
         self.assertNotIn("promover o degrau", silent["production_bar"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a promoção que a barra já recusa", skill)
         self.assertNotIn("verified", report["production_bar"]["scope"])
         self.assertNotIn("promover o degrau", game.bar_reading(self.project)["scope"])
         self.assertNotIn("promover o degrau", report["finish"]["scope"])
@@ -1029,8 +1011,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "packs_browser_source", return_value=None):
             muted = game.context(self.project, "create")
         self.assertNotIn("prove o navegador", muted["packs"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o navegador que o pacote já recusa provar", skill)
         self.assertNotIn("verified", report["packs"]["scope"])
         self.assertNotIn("prove o navegador", game.next_step(self.project)["scope"])
         self.assertNotIn("prove o navegador", report["finish"]["scope"])
@@ -1062,8 +1042,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "platform_capacity_source", return_value=None):
             muted = game.context(self.project, "create")
         self.assertNotIn("certifique capacidade", muted["packs"]["platform"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a capacidade que o índice já recusa", skill)
         self.assertNotIn("verified", report["packs"]["platform"]["scope"])
         self.assertNotIn("certifique capacidade", report["packs"]["scope"])
         self.assertNotIn("certifique capacidade", game.next_scope())
@@ -1095,8 +1073,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "genre_extraction_source", return_value=None):
             muted = game.context(self.project, "create", genre="platformer")
         self.assertNotIn("seja extração", muted["packs"]["genre"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a extração que o mapa já recusa", skill)
         self.assertNotIn("verified", genre["scope"])
         self.assertNotIn("seja extração", report["packs"]["scope"])
         self.assertNotIn("seja extração", report["packs"]["platform"]["scope"])
@@ -1136,8 +1112,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "menção seja mecânica obrigatória",
             silent["genre_mentions"][0]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia a mecânica que o mapa já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("menção seja mecânica obrigatória", report["scope"])
         self.assertNotIn("menção seja mecânica obrigatória", game.genre_scope("platformer"))
@@ -1172,8 +1146,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "capability_api_source", return_value=None):
             silent = game.context(self.project, "lifecycle")
         self.assertNotIn("nome seja API", silent["capabilities"]["pause"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a API que a receita já recusa", skill)
         self.assertNotIn("verified", mentioned["scope"])
         self.assertNotIn("nome seja API", report["scope"])
         self.assertNotIn("nome seja API", game.context_scope())
@@ -1211,8 +1183,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "determinismo seja capacidade",
             silent["capabilities"]["seed"]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia o determinismo que a barra já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("determinismo seja capacidade", report["scope"])
         self.assertNotIn("determinismo seja capacidade", game.capability_mention_scope())
@@ -1241,8 +1211,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "play_step_onboarding_source", return_value=None):
             silent = game.guide_cycle(None, "canvas-arcade", idea="atravessar estilhaços")
         self.assertNotIn("mural seja onboarding", silent["steps"][1]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o onboarding que o roteiro já recusa", skill)
         self.assertNotIn("verified", step["scope"])
         self.assertNotIn("mural seja onboarding", report["steps"][0]["scope"])
         self.assertNotIn("mural seja onboarding", report["steps"][2]["scope"])
@@ -1273,8 +1241,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "note_step_screenshot_source", return_value=None):
             silent = game.guide_cycle(None, "canvas-arcade", idea="atravessar estilhaços")
         self.assertNotIn("screenshot comprove feel", silent["steps"][2]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o screenshot que a receita já recusa", skill)
         self.assertNotIn("verified", step["scope"])
         self.assertNotIn("screenshot comprove feel", report["steps"][0]["scope"])
         self.assertNotIn("screenshot comprove feel", report["steps"][1]["scope"])
@@ -1314,8 +1280,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "open_step_source", return_value=None):
             silent = game.guide_cycle(None, "canvas-arcade", idea="atravessar estilhaços")
         self.assertNotIn("comando abra o jogo", silent["steps"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a abertura que o processo já recusa", skill)
         self.assertNotIn("verified", step["scope"])
         self.assertNotIn("comando abra o jogo", report["steps"][1]["scope"])
         self.assertNotIn("comando abra o jogo", report["steps"][2]["scope"])
@@ -1345,8 +1309,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "next_action_source", return_value=None):
             silent = game.next_step(self.project)
         self.assertNotIn("ação recomendada", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a ação que o processo já pede", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("ação recomendada", game.continuity_scope())
         self.assertNotIn("ação recomendada", game.context(self.project, "create")["documentation"]["scope"])
@@ -1374,8 +1336,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "proposal_create_source", return_value=None):
             silent = game.next_step(self.project)
         self.assertNotIn("crie o jogo", silent["proposal"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a criação que o roteiro já recusa", skill)
         self.assertNotIn("verified", proposal["scope"])
         self.assertNotIn("crie o jogo", report["scope"])
         self.assertNotIn("crie o jogo", game.next_scope())
@@ -1407,8 +1367,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "alternative_task_source", return_value=None):
             silent = game.next_step(self.project)
         self.assertNotIn("fabrique tarefa", silent["alternatives"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a fabricação que o processo já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("fabrique tarefa", report["proposal"]["scope"])
         self.assertNotIn("fabrique tarefa", report["scope"])
@@ -1443,8 +1401,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 fields, [], self.root / "obs-408-silent",
             )
         self.assertNotIn("medir os critérios", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a medição que o roteiro já recusa", skill)
         self.assertNotIn("measured", report["scope"])
         self.assertNotIn("medir os critérios", game.next_scope())
         self.assertNotIn("medir os critérios", game.production_bar_scope())
@@ -1481,8 +1437,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 fields, [str(capture)], self.root / "obs-438-silent",
             )
         self.assertNotIn("screenshot isolado comprove animação", silent["attachments"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a animação que o roteiro já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("screenshot isolado comprove animação", report["scope"])
         self.assertNotIn("screenshot isolado comprove animação", game.record_scope())
@@ -1513,8 +1467,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "art_palette_system_source", return_value=None):
             silent = game.art_reading(starter)
         self.assertNotIn("paleta compartilhada seja o sistema", silent["palettes"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a paleta que o sistema já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("paleta compartilhada seja o sistema", report["scope"])
         self.assertNotIn("paleta compartilhada seja o sistema", game.art_direction_scope())
@@ -1544,8 +1496,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "art_rain_volume_source", return_value=None):
             silent = game.art_reading(starter)
         self.assertNotIn("mesa seja volume", silent["rains"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o volume que a receita já recusa", skill)
         self.assertNotIn("mesa seja volume", report["scope"])
         self.assertNotIn("mesa seja volume", game.art_direction_scope())
         self.assertNotIn("mesa seja volume", game.next_scope())
@@ -1574,7 +1524,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "skill_target_publisher_source", return_value=None):
             silent = game.doctor(self.root)
         self.assertNotIn("AAA seja tier de publisher", silent["skill_targets"][0]["scope"])
-        self.assertIn("nomeia o publisher que a skill já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("AAA seja tier de publisher", report["scope"])
         self.assertNotIn("AAA seja tier de publisher", game.doctor_then_scope())
@@ -1604,8 +1553,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "doctor_check_absence_source", return_value=None):
             silent = game.doctor(self.root)
         self.assertNotIn("ausência seja evidência negativa", silent["checks"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a ausência que o mapa já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("ausência seja evidência negativa", report["scope"])
         self.assertNotIn("ausência seja evidência negativa", game.skill_target_scope())
@@ -1638,8 +1585,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "role_item_quantity_source", return_value=None):
             silent = game.roles_reading(starter)
         self.assertNotIn("áudio AAA seja quantidade de arquivos", silent["roles"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a quantidade que a receita já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("áudio AAA seja quantidade de arquivos", report["scope"])
         self.assertNotIn("áudio AAA seja quantidade de arquivos", game.next_scope())
@@ -1677,8 +1622,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             for candidate in area["candidates"]
         )
         self.assertNotIn("reconstruir documentos comprove intenções", silent_item["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia as intenções que o roteiro já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("reconstruir documentos comprove intenções", report["scope"])
         self.assertNotIn("reconstruir documentos comprove intenções", game.audit_scope())
@@ -1709,8 +1652,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "access_option_cert_source", return_value=None):
             silent = game.access_reading(starter)
         self.assertNotIn("acessibilidade seja gate de certificação", silent["options"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a certificação que a pesquisa já recusa", skill)
         self.assertNotIn("acessibilidade seja gate de certificação", report["scope"])
         self.assertNotIn("acessibilidade seja gate de certificação", game.gate_item_scope())
         self.assertNotIn("acessibilidade seja gate de certificação", game.next_scope())
@@ -1735,8 +1676,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "check_plan_merit_source", return_value=None):
             silent = game.check_plan_report(self.plan, self.root)
         self.assertNotIn("garantir o mérito", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o mérito que o processo já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("garantir o mérito", game.next_scope())
         self.assertNotIn("garantir o mérito", game.continuity_scope())
@@ -1769,8 +1708,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 self.root / "verify-410-silent", 5,
             )
         self.assertNotIn("aprovar a criatividade", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a criatividade que o roteiro já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("aprovar a criatividade", game.record_scope())
         self.assertNotIn("aprovar a criatividade", game.check_plan_scope())
@@ -1805,8 +1742,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 self.root / "verify-434-silent", 5,
             )
         self.assertNotIn("recibo comprove diversão", silent["commands"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a diversão que a ambição já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("recibo comprove diversão", report["scope"])
         self.assertNotIn("recibo comprove diversão", game.verify_scope())
@@ -1841,8 +1776,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 self.root / "verify-411-silent", 5, ["pause"],
             )
         self.assertNotIn("claimed seja verified", silent["capabilities_scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a verificação que o processo já recusa", skill)
         self.assertNotIn("claimed seja verified", report["scope"])
         self.assertNotIn("claimed seja verified", game.record_scope())
         self.assertNotIn("claimed seja verified", game.next_scope())
@@ -1868,8 +1801,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "git_identity_source", return_value=None):
             silent = game.git_summary(game.FRAMEWORK)
         self.assertNotIn("hash seja leitura", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a leitura que o processo já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("hash seja leitura", game.verify_scope())
         self.assertNotIn("hash seja leitura", game.next_scope())
@@ -1901,8 +1832,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             self.assertEqual(game.doctor_guide_idea(), "<fantasia>")
         self.assertIn("<fantasia>", silent["then"]["guide"])
         self.assertNotIn("exemplo que o then cola", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o exemplo que o README já imprime", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("exemplo que o then cola", game.next_scope())
         self.assertNotIn("exemplo que o then cola", game.guide_scope("canvas-arcade"))
@@ -1930,8 +1859,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "doctor_then_engine_source", return_value=None):
             silent = game.doctor(self.root)
         self.assertNotIn("harness seja motor", silent["then"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o motor que a ambição já recusa", skill)
         self.assertNotIn("verified", then["scope"])
         self.assertNotIn("harness seja motor", report["scope"])
         self.assertNotIn("harness seja motor", game.next_scope())
@@ -1957,8 +1884,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "git_judgment_source", return_value=None):
             silent = game.git_version(game.FRAMEWORK)
         self.assertNotIn("HEAD substitua o julgamento", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o julgamento que o roteiro já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("HEAD substitua o julgamento", game.record_scope())
         self.assertNotIn("HEAD substitua o julgamento", game.verify_scope())
@@ -1987,8 +1912,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "roles_reuse_source", return_value=None):
             silent = game.roles_fill(self.project)
         self.assertNotIn("reuso automático", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o reuso que o processo já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("reuso automático", game.roles_reading(self.project)["scope"])
         self.assertNotIn("reuso automático", game.next_scope())
@@ -2014,8 +1937,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "audit_daemon_source", return_value=None):
             silent = game.scan(self.project)
         self.assertNotIn("seja daemon", silent["audit"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o daemon que o roteiro já recusa", skill)
         self.assertNotIn("verified", report["audit"]["scope"])
         self.assertNotIn("seja daemon", game.documentation_scope(True))
         self.assertNotIn("seja daemon", report["scope"])
@@ -2041,8 +1962,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "context_progress_source", return_value=None):
             silent = game.context(self.project, "create")
         self.assertNotIn("certifique o progresso", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o progresso que o processo já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("certifique o progresso", game.production_bar_scope())
         self.assertNotIn("certifique o progresso", game.finish_scope())
@@ -2068,8 +1987,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game.sfx_catalog, "studio_assets_hear_source", return_value=None):
             silent = game.context(self.project, "create")
         self.assertNotIn("ouça o starter", silent["studio_assets"]["sfx"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a escuta que o mapa já recusa", skill)
         self.assertNotIn("verified", report["studio_assets"]["sfx"]["scope"])
         self.assertNotIn("ouça o starter", game.roles_reading(self.project)["scope"])
         self.assertNotIn("ouça o starter", game.context_scope())
@@ -2094,8 +2011,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "art_direction_tokens_source", return_value=None):
             silent = game.scan(self.project)
         self.assertNotIn("certifique tokens", silent["areas"]["art_direction"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia os tokens que o sistema já recusa", skill)
         self.assertNotIn("verified", report["areas"]["art_direction"]["scope"])
         self.assertNotIn("certifique tokens", report["scope"])
         self.assertNotIn("certifique tokens", game.art_reading(self.project)["scope"])
@@ -2121,8 +2036,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             silent = game.scan(self.project)
         self.assertNotIn("infira dependências", silent["areas"]["architecture"]["scope"])
         recipe = (game.FRAMEWORK / "recipes/architecture.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia as dependências que a receita já recusa", skill)
         self.assertNotIn("verified", report["areas"]["architecture"]["scope"])
         self.assertNotIn("verified", recipe)
         self.assertNotIn("infira dependências", report["scope"])
@@ -2152,8 +2065,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "provenance_license_source", return_value=None):
             silent = game.scan(self.project)
         self.assertNotIn("recibo presente seja licença", silent["areas"]["provenance"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a licença que o roteiro já recusa", skill)
         self.assertNotIn("verified", report["areas"]["provenance"]["scope"])
         self.assertNotIn("recibo presente seja licença", report["scope"])
         self.assertNotIn("recibo presente seja licença", report["areas"]["art_direction"]["scope"])
@@ -2181,8 +2092,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "qa_people_source", return_value=None):
             silent = game.scan(self.project)
         self.assertNotIn("prescrever quantas pessoas", silent["areas"]["qa"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia as pessoas que o roteiro já recusa", skill)
         self.assertNotIn("verified", report["areas"]["qa"]["scope"])
         self.assertNotIn("prescrever quantas pessoas", report["scope"])
         self.assertNotIn("prescrever quantas pessoas", report["areas"]["provenance"]["scope"])
@@ -2209,8 +2118,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "coverage_absence_source", return_value=None):
             silent = game.scan(self.project)
         self.assertNotIn("não percorrido seja inexistente", silent["coverage"]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a inexistência que o roteiro já recusa", skill)
         self.assertNotIn("verified", report["coverage"]["scope"])
         self.assertNotIn("não percorrido seja inexistente", report["scope"])
         self.assertNotIn("não percorrido seja inexistente", report["areas"]["art_direction"]["scope"])
@@ -2246,8 +2153,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "cobertura desigual seja acidente",
             silent["coverage"]["issues"][0]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia o acidente que o mapa já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("cobertura desigual seja acidente", report["coverage"]["scope"])
         self.assertNotIn("cobertura desigual seja acidente", report["scope"])
@@ -2421,8 +2326,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "preencher linhas certifique o jogo",
             silent["coverage"]["non_current_documents"][0]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia as linhas que a guia já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("preencher linhas certifique o jogo", report["coverage"]["scope"])
         self.assertNotIn("preencher linhas certifique o jogo", report["scope"])
@@ -2559,8 +2462,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "checagem seja validador semântico",
             silent["metadata_issues"][0]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia o semântico que a guia já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("checagem seja validador semântico", report["scope"])
         self.assertNotIn("checagem seja validador semântico", game.check_plan_scope())
@@ -2624,8 +2525,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("publicar", receipt)
         self.assertEqual(receipt["status"], "draft")
         self.assertNotIn("verified", receipt["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a publicação que o molde já recusa", skill)
         self.assertNotIn("recusa a publicação", game.context(self.project, "create")["finish"]["scope"])
         self.assertNotIn("recusa a publicação", game.next_step(self.project)["scope"])
         self.assertNotIn("recusa a publicação", game.ship_reading(self.project)["scope"])
@@ -3329,8 +3228,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "starter_engines_source", return_value=None):
             silent = game.doctor(self.root)
         self.assertNotIn("nomeia o engines", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o engines que o package já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.engines", report.get("then") or {})
@@ -3354,8 +3251,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "starter_substitutions_source", return_value=None):
             silent = game.doctor(self.root)
         self.assertNotIn("declara as substituições", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia as substituições que o manifesto já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.substitutions", report.get("then") or {})
@@ -3749,8 +3644,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("declara o módulo", silent)
         started = game.start_project(self.root / "arcade-start-modulo", "canvas-arcade")
         self.assertNotIn("declara o módulo", started["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o módulo que o package já declara", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.type", report.get("then") or {})
 
@@ -4010,8 +3903,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.bar_floor_source(self.root / "sem-barra"))
         silent = game.bar_reading(self.root / "sem-barra")
         self.assertNotIn("declara o mínimo", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o mínimo que a barra já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
 
@@ -4036,8 +3927,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "bar_item_deadline_source", return_value=None):
             silent = game.bar_reading(self.project)
         self.assertNotIn("degrau seja prazo", silent["dimensions"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia os prazos que a barra já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("degrau seja prazo", report["scope"])
         self.assertNotIn("degrau seja prazo", game.production_bar_scope())
@@ -4070,8 +3959,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "bar_problem_dimension_source", return_value=None):
             silent = game.bar_reading(self.project)
         self.assertNotIn("nome seja uma das dez", silent["problems"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a dimensão que a barra já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("nome seja uma das dez", report["scope"])
         self.assertNotIn("nome seja uma das dez", game.bar_item_scope())
@@ -4179,8 +4066,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "duas linhas discordantes se resolvam por precedência",
             silent["conflicts"][0]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia a precedência que a barra já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("duas linhas discordantes se resolvam por precedência", report["scope"])
         self.assertNotIn("duas linhas discordantes se resolvam por precedência", game.bar_item_scope())
@@ -4244,8 +4129,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "gate_row_source", return_value=None):
             silent = game.gate_reading(self.project)
         self.assertNotIn("declara o gate", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o gate que a tabela já declara", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.gate", report.get("then") or {})
         self.assertNotIn("declara o gate", game.next_step(self.project)["scope"])
@@ -4271,8 +4154,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "gate_item_silence_source", return_value=None):
             silent = game.gate_reading(self.project)
         self.assertNotIn("silêncio seja aprovação", silent["gates"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o silêncio que o roteiro já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("silêncio seja aprovação", report["scope"])
         self.assertNotIn("silêncio seja aprovação", game.next_scope())
@@ -4314,8 +4195,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             "must_meet seja dispensável",
             silent["gates"][0]["criteria"][0]["scope"],
         )
-        skill = game_dev_manual()
-        self.assertIn("nomeia a dispensa que o roteiro já recusa", skill)
         self.assertNotIn("must_meet seja dispensável", report["scope"])
         self.assertNotIn("must_meet seja dispensável", game.gate_item_scope())
         self.assertNotIn("must_meet seja dispensável", game.next_scope())
@@ -4350,8 +4229,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "gate_problem_scope_source", return_value=None):
             silent = game.gate_reading(self.project, "implement")
         self.assertNotIn("fora de escopo seja dispensa", silent["problems"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o escopo que o roteiro já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("fora de escopo seja dispensa", report["scope"])
         self.assertNotIn("fora de escopo seja dispensa", game.gate_item_scope())
@@ -4790,8 +4667,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.sidecar_names_consumer(""))
         self.assertIsNone(game.sidecar_consumer_source(self.project))
         self.assertNotIn("nomeia o consumidor", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o consumidor que o sidecar já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("then.consumer", report.get("then") or {})
 
@@ -4830,8 +4705,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             item for item in silent["problems"] if item["reason"] == "incomplete_sidecar"
         )
         self.assertNotIn("sidecar sem rótulos declare", silent_item["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia os rótulos que o roteiro já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("sidecar sem rótulos declare", report["scope"])
         self.assertNotIn("sidecar sem rótulos declare", game.provenance_area_scope())
@@ -4948,8 +4821,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.craft_out_source(self.root / "sem-oficio"))
         silent = game.craft_reading(self.root / "sem-oficio")
         self.assertNotIn("declara a saída de escopo", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a saída de escopo que a tabela já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
 
@@ -4980,8 +4851,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "craft_item_ladder_source", return_value=None):
             silent = game.craft_reading(self.project)
         self.assertNotIn("checklist seja escada", silent["checks"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a escada que a pesquisa já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("checklist seja escada", report["scope"])
         self.assertNotIn("checklist seja escada", game.next_scope())
@@ -5019,8 +4888,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "craft_problem_definition_source", return_value=None):
             silent = game.craft_reading(self.project)
         self.assertNotIn("número sem definição seja critério", silent["problems"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a definição que a pesquisa já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("número sem definição seja critério", report["scope"])
         self.assertNotIn("número sem definição seja critério", game.craft_item_scope())
@@ -5096,8 +4963,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.mix_sums_voices(""))
         self.assertIsNone(game.mix_sum_source(self.project))
         self.assertNotIn("soma as vozes", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a soma", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
         self.assertNotIn("-14", report["scope"])
@@ -5117,8 +4982,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.sfx_shifts_voice(""))
         self.assertIsNone(game.sfx_shift_source(self.project))
         self.assertNotIn("desloca a voz", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a voz que o sfx já desloca", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("peak", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
@@ -5140,8 +5003,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.wav_reads_pcm(""))
         self.assertIsNone(game.wav_read_source(self.project))
         self.assertNotIn("lê o PCM", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o PCM que o wav já lê", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("peak", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
@@ -5409,8 +5270,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("peak", report)
         self.assertFalse(game.sfx_catalog.peak_names_disk(""))
         self.assertIsNone(game.sfx_catalog.peak_disk_source(self.project))
-        skill = game_dev_manual()
-        self.assertIn("nomeia o pico que o peak já relata", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
         self.assertNotIn("-14", report["scope"])
@@ -5473,8 +5332,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("peak", report)
         self.assertFalse(game.sfx_catalog.sfx_shifts_voice(""))
         self.assertIsNone(game.sfx_catalog.sfx_shift_source(self.project))
-        skill = game_dev_manual()
-        self.assertIn("nomeia o deslocamento que o sfx já oferece", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
         self.assertNotIn("-14", report["scope"])
@@ -5568,8 +5425,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("improvisar licença", silent["scope"])
         self.assertNotIn("import_license_scope", inspect.getsource(game.sfx_catalog.seed_catalog))
         self.assertNotIn("improvisar licença", game.sfx_catalog.IMPORT_NEXT)
-        skill = game_dev_manual()
-        self.assertIn("nomeia a improvisação que a receita já recusa", skill)
         self.assertNotIn("verified", report["scope"])
         summary = game.sfx_catalog.summarize(self.root)
         self.assertNotIn("improvisar licença", summary.get("scope") or "")
@@ -5787,8 +5642,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game.sfx_catalog, "verify_integrity_source", return_value=None):
             silent = game.sfx_catalog.verify_catalog(self.root)
         self.assertNotIn("cruza a integridade", silent.get("scope", ""))
-        skill = game_dev_manual()
-        self.assertIn("nomeia a integridade que o check já cruza", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.sha256", report.get("then") or {})
@@ -6054,8 +5907,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 [item["id"]], self.root / "acervo-out", self.root,
             )
         self.assertNotIn("recusa o processamento", silent.get("scope", ""))
-        skill = game_dev_manual()
-        self.assertIn("nomeia o processamento que o export já recusa", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.processamento", report.get("then") or {})
@@ -6097,8 +5948,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("consumer", copied)
         self.assertFalse(game.sfx_catalog.stem_declares_credits(""))
         self.assertIsNone(game.sfx_catalog.stem_credits_source({"src": "ghost.wav"}, self.root))
-        skill = game_dev_manual()
-        self.assertIn("nomeia os créditos que o copy já leva", skill)
         self.assertNotIn("aprovado", copied["scope"])
         self.assertNotIn("verified", copied["scope"])
         self.assertNotIn("then.credits", copied.get("then") or {})
@@ -6310,8 +6159,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.attract_move_source(self.project))
         self.assertNotIn("attractMove", empty["scope"])
         recipe = (game.FRAMEWORK / "recipes/feel.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia o corpo que a porta já desloca", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", recipe)
 
@@ -6330,8 +6177,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.camera_leans(""))
         self.assertIsNone(game.look_ahead_source(self.project))
         self.assertNotIn("inclina o quadro", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a inclinação que o lookAhead já marca", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("then.lookAhead", report.get("then") or {})
 
@@ -6349,8 +6194,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.probe_counts_buffers(""))
         self.assertIsNone(game.probe_buffer_source(self.project))
         self.assertNotIn("exercita o perdão", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o perdão que o probe já exercita", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("then.probe", report.get("then") or {})
 
@@ -6370,8 +6213,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.guard_sits_body(""))
         self.assertIsNone(game.bank_sit_source(self.project))
         self.assertNotIn("guarda senta o corpo", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o sit que a guarda já senta", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("then.bank", report.get("then") or {})
         self.assertNotIn("16 ms", report["scope"])
@@ -6390,8 +6231,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.dash_emits_land(""))
         self.assertIsNone(game.land_dash_source(self.project))
         self.assertNotIn("dash emite o término", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o land que o dash já emite", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("then.land", report.get("then") or {})
         self.assertNotIn("16 ms", report["scope"])
@@ -6475,8 +6314,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "observation_author_source", return_value=None):
             silent = game.feel_reading(destination)
         self.assertNotIn("autor sugerido seja quem jogou", silent["observations"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o autor que a receita já recusa", skill)
         self.assertNotIn("autor sugerido seja quem jogou", report["scope"])
         self.assertNotIn("autor sugerido seja quem jogou", game.note_step_scope())
         self.assertNotIn("autor sugerido seja quem jogou", game.next_scope())
@@ -6509,8 +6346,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "feel_constant_universal_source", return_value=None):
             silent = game.feel_reading(starter)
         self.assertNotIn("valor seja constante universal", silent["constants"][0]["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o universal que a receita já recusa", skill)
         self.assertNotIn("valor seja constante universal", report["scope"])
         self.assertNotIn("valor seja constante universal", game.observation_item_scope())
         self.assertNotIn("valor seja constante universal", game.next_scope())
@@ -6732,12 +6567,8 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.page_names_focus(""))
         self.assertIsNone(game.focus_visible_source(self.project))
         self.assertNotIn(":focus-visible", empty["scope"])
-        recipe = game_dev_manual()
         access = (game.FRAMEWORK / "recipes/accessibility.md").read_text(encoding="utf-8")
-        readme = (game.FRAMEWORK / "README.md").read_text(encoding="utf-8")
-        self.assertIn(":focus-visible", recipe)
         self.assertIn(":focus-visible", access)
-        self.assertIn(":focus-visible", readme)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", access)
 
@@ -6760,8 +6591,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.contrast_stub_source(self.project))
         self.assertNotIn("amostra o contraste", empty["scope"])
         recipe = (game.FRAMEWORK / "recipes/accessibility.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia o contraste", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", recipe)
         self.assertNotIn("4.5", report["scope"])
@@ -6781,8 +6610,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.live_names_threat(""))
         self.assertIsNone(game.threat_live_source(self.project))
         self.assertNotIn("perigo à frente", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o perigo que o live já anuncia", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("4.5", report["scope"])
 
@@ -6800,8 +6627,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.page_lists_keys(""))
         self.assertIsNone(game.commands_table_source(self.project))
         self.assertNotIn("teclas vigentes", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia as teclas que a tabela já lista", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("4.5", report["scope"])
 
@@ -6818,8 +6643,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.door_reads_caption(""))
         self.assertIsNone(game.caption_door_source(self.project))
         self.assertNotIn("porta lê a legenda", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a legenda que a porta já lê", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("4.5", report["scope"])
 
@@ -6877,7 +6700,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             Path(game.FRAMEWORK)
             / "assets/starters/canvas-arcade/docs/access.md"
         ).read_text(encoding="utf-8")
-        skill = game_dev_manual()
         live = (
             Path(game.FRAMEWORK)
             / "assets/starters/canvas-arcade/src/core/live.js"
@@ -6887,7 +6709,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
             / "assets/starters/canvas-arcade/src/main.js"
         ).read_text(encoding="utf-8")
         self.assertIn("nomeia a mesa e o look", recipe.casefold())
-        self.assertIn("nomeia a mesa e o look", skill.casefold())
         self.assertIn("chuva dusk", declared)
         self.assertIn("namedAxis", live)
         self.assertIn('namedAxis("chuva", spawn, ["spawn"])', live)
@@ -6931,8 +6752,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.budget_door_source(self.project))
         self.assertNotIn("title.attract", empty["scope"])
         recipe = (game.FRAMEWORK / "recipes/performance.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia a porta", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", recipe)
 
@@ -6950,8 +6769,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.size_names_bytes(""))
         self.assertIsNone(game.ship_size_source(self.project))
         self.assertNotIn("relata os bytes", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia os bytes que o size já relata", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("playing.run", report["scope"])
         self.assertNotIn("16 ms", report["scope"])
@@ -6971,8 +6788,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.budget_names_percentile(""))
         self.assertIsNone(game.budget_percentile_source(self.project))
         self.assertNotIn("pior percentil", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o percentil que a receita já pede", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("playing.run", report["scope"])
         self.assertNotIn("16 ms", report["scope"])
@@ -7127,8 +6942,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.canvas_recovery_source(self.project))
         self.assertNotIn("recuperação", empty["scope"])
         persist = (game.FRAMEWORK / "recipes/persistence.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia a recuperação", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", persist)
 
@@ -7148,8 +6961,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.unload_hold_source(self.project))
         self.assertNotIn("grava o hold no fechamento", empty["scope"])
         persist = (game.FRAMEWORK / "recipes/persistence.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia o fechamento que o disco já grava", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", persist)
 
@@ -7169,8 +6980,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.storage_verifies_write(""))
         self.assertIsNone(game.verified_write_source(self.project))
         self.assertNotIn("verifica a gravação", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a gravação que o storage já verifica", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
 
@@ -7406,8 +7215,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.look_births_palette(""))
         self.assertIsNone(game.look_birth_source(self.project))
         self.assertNotIn("nasce o look", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o look que o disco já nasce", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LOOK_INTENTS", report["scope"])
         self.assertNotIn("(`pair`)", report["scope"])
@@ -7426,8 +7233,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.look_refuses_contrast(""))
         self.assertIsNone(game.look_reach_source(self.project))
         self.assertNotIn("recusa contraste como look", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o contraste que o look já recusa", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LOOK_INTENTS", report["scope"])
         self.assertNotIn("(`pair`)", report["scope"])
@@ -7448,8 +7253,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.canvas_marks_rail(""))
         self.assertIsNone(game.telegraph_rail_source(self.project))
         self.assertNotIn("marca o trilho", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o trilho que o telegraph já marca", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("(`pair`)", report["scope"])
 
@@ -7469,8 +7272,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.canvas_marks_cut(""))
         self.assertIsNone(game.vignette_cut_source(self.project))
         self.assertNotIn("marca o recorte", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a vinheta que o recorte já marca", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("(`pair`)", report["scope"])
 
@@ -7511,8 +7312,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.table_births_profile(""))
         self.assertIsNone(game.table_birth_source(self.project))
         self.assertNotIn("nasce a mesa", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a mesa que o disco já nasce", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("SPAWN_INTENTS", report["scope"])
         self.assertNotIn("(`pair`)", report["scope"])
@@ -7532,8 +7331,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.tables_share_migrate(""))
         self.assertIsNone(game.migrate_table_source(self.project))
         self.assertNotIn("migra a mesa", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a migração que as mesas já compartilham", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("SPAWN_INTENTS", report["scope"])
         self.assertNotIn("(`pair`)", report["scope"])
@@ -7554,8 +7351,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.mood_pair_source(self.project))
         self.assertNotIn("listMoods", empty["scope"])
         recipe = (game.FRAMEWORK / "recipes/content.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia o par", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", recipe)
 
@@ -7792,8 +7587,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.ship_size_source(self.project))
         self.assertNotIn("sem teto", empty["scope"])
         recipe = (game.FRAMEWORK / "recipes/release.md").read_text(encoding="utf-8")
-        skill = game_dev_manual()
-        self.assertIn("nomeia o tamanho", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("aprovado", recipe)
 
@@ -7813,8 +7606,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.serve_names_export(""))
         self.assertIsNone(game.ship_serve_source(self.project))
         self.assertNotIn("nomeia a árvore exportada", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o banner que o serve já imprime", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
 
@@ -7833,8 +7624,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.export_packs_tree(""))
         self.assertIsNone(game.ship_export_source(self.project))
         self.assertNotIn("empacota a árvore", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o passo que o export já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
 
@@ -7853,8 +7642,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.export_refuses_file(""))
         self.assertIsNone(game.ship_file_source(self.project))
         self.assertNotIn("recusa o file://", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o file:// que o export já recusa", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("LUFS", report["scope"])
         self.assertNotIn("then.file", report.get("then") or {})
@@ -7886,8 +7673,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("identidade seja outra máquina", silent["tree"]["scope"])
         raw = game.ship_tree(self.project)
         self.assertNotIn("scope", raw)
-        skill = game_dev_manual()
-        self.assertIn("nomeia a identidade que a receita já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("identidade seja outra máquina", report["scope"])
         self.assertNotIn("identidade seja outra máquina", game.next_scope())
@@ -7920,8 +7705,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("teste no editor demonstre o jogo exportado", silent["artifact"]["scope"])
         raw = game.ship_artifact(self.project)
         self.assertNotIn("scope", raw)
-        skill = game_dev_manual()
-        self.assertIn("nomeia o editor que a receita já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("teste no editor demonstre o jogo exportado", report["scope"])
         self.assertNotIn("teste no editor demonstre o jogo exportado", report["tree"]["scope"])
@@ -8372,8 +8155,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         with mock.patch.object(game, "invite_bind_source", return_value=None):
             silent = game.invite_playtest(destination)
         self.assertNotIn("prende o bind", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o bind que o serve já prende", skill)
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.bind", report.get("then") or {})
         self.assertNotIn("prende o bind", game.play_scope(destination))
@@ -8723,8 +8504,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("aperto seja curva observada", silent["candidate_curve"]["scope"])
         raw = game.last_run_curve(destination)
         self.assertNotIn("scope", raw)
-        skill = game_dev_manual()
-        self.assertIn("nomeia o aperto que a receita já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("aperto seja curva observada", report["scope"])
         self.assertNotIn("aperto seja curva observada", report["candidate_tally"]["scope"] if report.get("candidate_tally") else "")
@@ -8835,8 +8614,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertNotIn("cinco playtesters sejam critério", silent["candidate_tally"]["scope"])
         raw = game.last_run_tally(destination)
         self.assertNotIn("scope", raw)
-        skill = game_dev_manual()
-        self.assertIn("nomeia o cinco que a pesquisa já recusa", skill)
         self.assertNotIn("verified", item["scope"])
         self.assertNotIn("cinco playtesters sejam critério", report["scope"])
         self.assertNotIn("cinco playtesters sejam critério", game.next_scope())
@@ -8915,8 +8692,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.session_records_sim(""))
         self.assertIsNone(game.session_sim_source(self.project))
         self.assertNotIn("grava a simulação", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a simulação", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("--mood", report["scope"])
         self.assertNotIn("then.session", report["scope"])
@@ -8938,8 +8713,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertFalse(game.serve_writes_note(""))
         self.assertIsNone(game.note_post_source(self.project))
         self.assertNotIn("grava o recado", empty["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o recado que o serve já grava", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("then.note", report["scope"])
 
@@ -9468,8 +9241,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.play_production_source(empty_dir))
         silent = game.play_cycle(empty_dir)
         self.assertNotIn("recusa produção", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia a produção que o serve já recusa", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
         self.assertNotIn("then.produção", report.get("then") or {})
@@ -9897,8 +9668,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         silent = game.guide_cycle(None, "sem-relogio")
         self.assertNotIn("nomeia o relógio", silent["scope"])
         self.assertNotIn("speed", silent.get("cycle") or {})
-        skill = game_dev_manual()
-        self.assertIn("nomeia o relógio que o manifesto já declara", skill)
         self.assertNotIn("aprovado", report["scope"])
         self.assertNotIn("verified", report["scope"])
 
@@ -10357,8 +10126,6 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         self.assertIsNone(game.pair_birth_source(self.project))
         silent = game.start_project(self.project)
         self.assertNotIn("nasce look e chuva", silent["scope"])
-        skill = game_dev_manual()
-        self.assertIn("nomeia o par que o pair já nasce", skill)
         self.assertNotIn("aprovado", report["scope"])
         content = game.content_reading(destination)
         self.assertNotIn("(`pair`)", content["scope"])

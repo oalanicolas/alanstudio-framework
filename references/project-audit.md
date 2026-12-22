@@ -4,7 +4,7 @@ Direção do processo desde 2026-09-08: checar o mínimo em qualquer pedido sobr
 um jogo e, quando não localizado, **avisar e começar a documentar, sem pedir
 consentimento**. Isso substitui a oferta de auditoria da versão 0.4. A checagem
 inicial é automática no `context` e também está disponível em `scan <projeto>`.
-A entrada do agente no workspace manda executá-la mesmo sem invocação de `$game-dev`.
+A entrada do agente no workspace manda executá-la mesmo sem invocação da skill `game-dev`.
 Isso não é um daemon nem um hook que intercepta ferramentas externas ao agente.
 
 ## Inicializar o projeto

@@ -7,8 +7,7 @@ da abertura são o primeiro quadro; a mostra lê a mesa vigente —
 dusk cai mais denso e com mais estilhaço, calm mais folgado e
 com menos risco — sem comer a seed. A ameaça
 da mostra marca o trilho com o mesmo telegraph do campo; a live já
-nomeava o perigo. Se o canvas declara `drawTelegraph`, o `art` nomeia o trilho que o telegraph já marca.
-Marca no disco não é comparação em movimento. Sem chave `telegraph`. Se o canvas declara `drawVignette`, o `art` nomeia a vinheta que o recorte já marca. Recorte no disco não é comparação em movimento. Sem chave `vignette`. Se o sistema recusa que a paleta compartilhada seja o contrato, o `art` nomeia a paleta que o sistema já recusa. Lista no disco não é contrato. Sem chave `paleta`. O campo
+nomeava o perigo. O campo
 começa depois do avanço.
 Comparar só o meio da partida esconde a imagem que o jogador vê ao
 abrir. Sem tela o headless já joga.
@@ -18,12 +17,10 @@ código ou em `data/palettes.json` não é direção consistente — `consistent
 do `init` não conta. Sem declaração, `next` propõe `art.missing`.
 `art` também nomeia as mesas de chuva que o disco já tem
 (`intervalTicks`, `fallSpeed` e `hazardChance` em `data/`, `tables/` ou `content/`).
-Mesa no disco não é volume nem comparação em movimento. Se a receita recusa que a mesa seja volume, o `art` nomeia o volume que a receita já recusa. Lista no disco não é comparação. Sem chave `volume`. Paleta sem
+Mesa no disco não é volume nem comparação em movimento. Paleta sem
 chuva continua direção declarada; chuva sem paleta não declara.
 No starter, `look --from` / `--as` nasce um look que o jogo já pinta —
-campo, cortina, a casca da página e os knobs (select, faixa, foco).
-Se o `tools/new-look.*` nasce o look, o `art` nomeia o look que o disco já nasce.
-Ferramenta no disco não é comparação em movimento. Sem chave `look`. Se o look recusa contraste, o `art` nomeia o contraste que o look já recusa. Alcance no disco não é comparação em movimento. Sem chave `contrast`. `pair --from` nasce look e chuva
+campo, cortina, a casca da página e os knobs (select, faixa, foco). `pair --from` nasce look e chuva
 no mesmo nome e `?mood=` aplica. `dusk` e `calm` já são o segundo
 e o terceiro look; `calm` não é o `cooler` aplicado em `normal`.
 `dusk` pinta orbe âmbar e estilhaço índigo; o campo continua
@@ -44,7 +41,7 @@ do projeto, quando existirem.
 Reutilize materiais, modelos, efeitos, tokens e métodos coerentes com essa direção;
 adapte seus consumidores antes de criar variantes paralelas. A instância canônica
 é o design system do jogo (Art Bible); o contrato do estúdio está no
-[design system do jogo](../references/game-design-system.md). Se o sistema recusa que o scanner certifique tokens, o `scan` nomeia os tokens que o sistema já recusa. Documento no disco não é aprovação artística. Sem chave `tokens`.
+[design system do jogo](../references/game-design-system.md).
 
 Quando o usuário aprovar uma referência durante criação/evolução, use `context
 <projeto> --focus visual --event direction-approved` e sincronize a base documental

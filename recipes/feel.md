@@ -54,7 +54,7 @@ não é alguém de fora. Nomear o endereço não observa. Depois do
 fim, a página aponta o convite desta partida se a seed ficou no
 recibo. Copiar o endereço não grava. `next` aponta o convite
 depois do recibo de quem fez. O serve anuncia a URL da rede
-se a máquina tiver outro endereço IPv4. Se o serve prende o bind, o convite nomeia o bind que o serve já prende. Bind no disco não é alguém de fora. Sem chave `HOST`.
+se a máquina tiver outro endereço IPv4.
 Esconder a tabela, anunciar
 a rede, mostrar os números, copiar o achado e gravar os quatro nomes não são alguém de fora. `observed` e `outsider` são sempre
 falsos: o harness não assiste à sessão. A partida no serve grava o
@@ -63,11 +63,8 @@ mesmo candidato em `docs/playtest/last-run.json` com `policy: played`.
 sobrescreve `played` sem `--force`. `session --look` e
 `session --speed` nomeiam o que o convite já lê. Simular
 no relógio cheio não observa.
-Se o `tools/session.*` grava a simulação, o `playtest` nomeia a simulação.
-Traço no disco não é alguém de fora. Sem chave `session`.
-Se o `tools/serve.*` grava o recado, o `playtest` nomeia o recado que o serve já grava. Texto no disco não é alguém de fora. Sem chave `note`.
 `playtest` relata
-`candidate_policy` e `candidate_tally`. Nenhum dos dois é sessão observada. Se a pesquisa recusa que cinco playtesters sejam critério, o `candidate_tally` nomeia o cinco que a pesquisa já recusa. Conta no disco não é sessão observada. Sem chave `cinco`. Se a receita recusa que o aperto seja curva observada, o `candidate_curve` nomeia o aperto que a receita já recusa. Número no disco não é sessão. Sem chave `aperto`. Se o
+`candidate_policy` e `candidate_tally`. Nenhum dos dois é sessão observada. Se o
 projeto (ou o starter) declara `session`, `then` a aponta. `note --from-run`
 anexa o resumo e, se houver, a curva — o mapa já põe `--from-run`
 quando o arquivo existe. Se o disco tem last-run e o comando veio sem --from-run, o note nomeia o last-run que o disco já guarda. Sem o arquivo a frase some. Nomear não anexa. Depois do fim, a página grava o mesmo
@@ -89,13 +86,7 @@ shake, squash, punch e rumble), o peso do passo
 janelas da chuva (`practiceTicks`, `recoveryTicks`, o fecho) —
 o campo já as marca; o comando calava o pulso e o passo que a
 tabela já lista. O coil do dash marca o rumo no corpo; o
-comando calava o traço. Se o laço declara `attractMove`, o
-`feel` nomeia o corpo que a porta já desloca. Pose no disco
-não é peso percebido. Sem chave `attract`. Se o laço declara
-`lookAhead`, o `feel` nomeia a inclinação que o lookAhead já marca.
-Lean no disco não é peso percebido. Sem chave `lookAhead`. Se o `tools/probe.*`
-exercita as janelas de perdão, o `feel` nomeia o perdão que o probe já exercita.
-Conta no disco não é peso percebido. Sem chave `probe`. Se o laço senta a guarda, o `feel` nomeia o sit que a guarda já senta. Pose no disco não é peso percebido. Sem chave `bank`. Se o laço emite o término, o `feel` nomeia o land que o dash já emite. Pose no disco não é peso percebido. Sem chave `land`. Se a receita recusa que o autor sugerido seja quem jogou, o `feel` nomeia o autor que a receita já recusa. Recibo no disco não é sessão. Sem chave `autor`. Se a receita recusa que o valor seja constante universal, o `feel` nomeia o universal que a receita já recusa. Número no disco não é lei. Sem chave `universais`. Número no disco não é peso percebido. Lê o
+comando calava o traço. Número no disco não é peso percebido. Lê o
 recibo de observação no disco; nomeia `then.play` e `then.note`
 sem executar. Com last-run, nomeia `then.seed` e `then.invite`
 — o mesmo endereço que `play` / `guide` — e o `note` do `next`
@@ -154,7 +145,7 @@ Siga a ação da intenção ao descanso. Examine só os elos que o recorte tem
    que cai no arco da guarda espera: o sit não inflama a aposta
    que você já pediu; depois do commit o orbe entra. O relógio
    não come a guarda que já sentou: o sit converte antes do
-   `over`.    O hitstop no fim não alonga o relógio: o limite
+   `over`. O hitstop no fim não alonga o relógio: o limite
    encerra mesmo durante o congelamento. A queda
    longe não come o verbo em curso: marca o chão
    e não senta o avanço, o coil nem o sit da guarda.
