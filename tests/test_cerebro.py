@@ -68,6 +68,15 @@ class CerebroKitTest(unittest.TestCase):
         ):
             self.assertTrue((KIT / rel).is_file(), rel)
 
+    def test_toda_skill_e_descoberta_pelo_claude_code_sem_segunda_copia(self) -> None:
+        skills = {p.parent.name for p in KIT.glob("genealogia-jogos/.agents/skills/*/SKILL.md")}
+        vinculos = KIT / "genealogia-jogos/.claude/skills"
+        self.assertTrue(skills)
+        self.assertEqual({p.name for p in vinculos.iterdir()}, skills)
+        for nome in skills:
+            self.assertTrue((vinculos / nome).is_symlink(), nome)
+            self.assertTrue((vinculos / nome / "SKILL.md").is_file(), nome)
+
     def test_check_na_origem(self) -> None:
         r = _run(KIT, "check")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
