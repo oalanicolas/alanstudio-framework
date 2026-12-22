@@ -13,13 +13,15 @@ python3 scripts/slop_gate.py                                   # gate anti-slop,
 (cd assets/starters/canvas-arcade && npm test)                 # só se o starter mudou; pede Node 20+
 ```
 
+Rode os testes do que mudou enquanto trabalha e a suíte inteira uma vez, no fim: ela é
+lenta e repetir teste verde não acrescenta prova. Mudança arriscada no harness pede mais.
 A suíte usa só a biblioteca padrão do Python; não há dependência para instalar.
 
 ## O que o código não deixa óbvio
 
 - **Prosa é lida em execução.** `marker_source()` em `scripts/game.py` casa regex com
   frases de `references/`, `recipes/`, `README.md` e `SKILL.md`. Reescrever uma frase pode
-  calar um aviso do harness: rode a suíte depois de editar documentação.
+  calar um aviso do harness, então edição de documentação também pede a suíte no fim.
 - **Três lugares, um comando.** `commands/commands.json`, `commands/<nome>.md` e a tabela do
   `SKILL.md` precisam concordar. O contrato está em [commands/README.md](commands/README.md).
 - **`SKILL.md` entra inteiro em toda invocação** e tem teto de 140 linhas no teste. Detalhe
