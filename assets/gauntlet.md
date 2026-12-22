@@ -52,9 +52,10 @@ Use a versão aprovada mais as melhorias já comprovadas como comparação; uma
 regressão posterior não vira a nova referência. Não compense perdas artísticas
 com FPS, contagens de testes ou notas médias. Preserve alterações de outras sessões.
 
-Use uma sessão por padrão. Revisão própria deve ser identificada como tal. Só use
-um crítico independente quando houver autorização aplicável e isolamento real;
-trocar de papel no mesmo contexto não constitui revisão independente.
+Use uma sessão por padrão. Revisão própria deve ser identificada como tal. No que
+alguém vai ver ou jogar, um subagente de contexto limpo pode criticar o recorte, em no
+máximo duas rodadas; confira cada achado no jogo antes de corrigir. Trocar de papel no
+mesmo contexto não constitui revisão independente, e envolver outra pessoa pede autorização.
 
 ## 1. Retomar e estabelecer a prova
 

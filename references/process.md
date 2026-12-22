@@ -121,8 +121,8 @@ causa antes de alterar sintomas ou trocar de modelo. Mocks servem a testes delim
 não substituem integração real nem observação do jogador.
 
 Execute o validador do projeto e o cenário afetado. Para decisões relevantes, compare
-alternativas nas mesmas condições e use revisão independente quando autorizada e
-proporcional; registre divergências que mudem a escolha. Não faça média entre arte,
+alternativas nas mesmas condições e use revisão independente quando proporcional
+(um subagente de contexto limpo serve; outra pessoa, só com autorização); registre divergências que mudem a escolha. Não faça média entre arte,
 correção e diversão para compensar regressões.
 
 `context` só sabe dizer `mentioned` sobre as oito capacidades conhecidas — pause,

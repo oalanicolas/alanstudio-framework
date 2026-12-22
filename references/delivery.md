@@ -61,8 +61,9 @@ lacunas do registro. Turno ainda em andamento não tem entrega final para aprova
 
 Defina os critérios antes da execução. Em teste isolado, forneça ao agente apenas
 skill, pedido realista e fontes necessárias; não forneça o gabarito nem a correção
-esperada. Cópia reduzida deve declarar adaptações e recursos ausentes. Delegação
-depende da autorização aplicável; revisão própria deve ser identificada como tal.
+esperada. Cópia reduzida deve declarar adaptações e recursos ausentes. O agente
+testado pode ser um subagente de contexto limpo; envolver outra pessoa depende de
+autorização. Revisão própria deve ser identificada como tal.
 
 Guarde entrada, versão da skill, artefatos, comandos/resultados e resposta final.
 Revise cada critério com localizadores, inclusive os que falharam ou permaneceram
