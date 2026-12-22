@@ -17,9 +17,6 @@ DEFAULT_ROOT = default_workspace()
 CATALOG_RELATIVE = Path("shared/sfx")
 STARTER_SFX = Path(__file__).resolve().parents[1] / "assets/starters/canvas-arcade/public/sfx"
 STEM_RECEIPT = ("src", "key", "author", "license", "origin")
-# A receita já pede o pico do arquivo. Sem isto o
-# summary listava stems e calava o tool.
-# Relato no disco não é mix ouvida.
 PEAK_FILES = ("tools/peak.mjs", "tools/peak.js", "tools/peak.py")
 PEAK_DISK = re.compile(r"Pico do arquivo no disco|não do mix em cena", re.IGNORECASE)
 
@@ -43,9 +40,6 @@ def peak_disk_source(project=None):
     return None
 
 
-# A receita já desloca a voz. Sem isto o
-# search achava o stem e calava o tool.
-# Arquivo no disco não é mix ouvida.
 SFX_FILES = (
     "tools/design-sfx.py",
     "tools/sfx.py",
@@ -74,9 +68,6 @@ def sfx_shift_source(project=None):
     return None
 
 
-# O sidecar já carrega os créditos. Sem isto o
-# copy levava o caminho e calava o arquivo.
-# Créditos no disco não são mix ouvida.
 STEM_CREDIT_MARK = re.compile(r"Licen[cç]a\s*:", re.IGNORECASE)
 
 
@@ -102,9 +93,6 @@ def stem_credits_source(item, folder=None):
     return None
 
 
-# O check já cruza a integridade. Sem isto o
-# verify lia ok e calava o hash.
-# Hash no disco não é mix ouvida.
 CATALOG_CHECK = Path(__file__).resolve().parent / "audio.py"
 CATALOG_INTEGRITY = re.compile(r"Integridade inválida")
 
@@ -126,9 +114,6 @@ def verify_integrity_source():
     return None
 
 
-# O export já recusa processamento. Sem isto o
-# comando copiava bytes e calava a recusa.
-# Bytes no disco não são mix ouvida.
 CATALOG_PROCESS = re.compile(r"sem processamento adicional", re.IGNORECASE)
 
 
@@ -523,9 +508,6 @@ def load_catalog(root=None):
     return audio.load_catalog(catalog_dir(root))
 
 
-# O mapa já recusa que o catálogo ouça. Sem isto o
-# context apontava o acervo e calava a recusa.
-# Acervo no disco não é mix ouvida.
 SOURCES_GUIDE = Path(__file__).resolve().parents[1] / "references/sources.md"
 SOURCES_HEAR = re.compile(r"não ouve o starter")
 
@@ -754,9 +736,6 @@ def summarize(root=None):
     return report
 
 
-# A receita já recusa improvisar licença. Sem isto o
-# import copiava a conta e calava a recusa.
-# Importar no disco não é licença.
 AUDIO_RECIPE = Path(__file__).resolve().parents[1] / "recipes/audio.md"
 AUDIO_IMPROVISE = re.compile(r"não\s+autoriza improvisar licença")
 

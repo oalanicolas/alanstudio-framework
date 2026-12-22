@@ -514,9 +514,6 @@ def instruction_files(project):
     return found
 
 
-# O processo já recusa que o hash seja leitura. Sem isto o
-# git relatava o HEAD e calava a recusa.
-# Identidade no disco não é inspeção.
 PROCESS_READING = re.compile(r"prova identidade, não leitura")
 
 
@@ -775,9 +772,6 @@ def review(root, limit=REVIEW_LIMIT):
     }
 
 
-# O package já declara os scripts. Sem isto o
-# review lia os validadores e calava o campo.
-# Lista no disco não é passo executado.
 PACKAGE_SCRIPTS = re.compile(r'"scripts"\s*:\s*\{')
 
 
@@ -823,9 +817,6 @@ def _review_scope(projects):
     return scope
 
 
-# O roteiro já recusa que o documento comprove qualidade. Sem isto o
-# item do review copiava a conta e calava a recusa.
-# Conta no disco não é acabamento.
 PREPRODUCTION_QUALITY = re.compile(r"não comprova qualidade")
 
 
@@ -902,9 +893,6 @@ def studies_for(focus, studies_root):
 # formato canônico deste framework e a tabela já existia lá escrita à mão.
 BAR_ROW = re.compile(r"^\|\s*`(\w+)`\s*\|\s*`(\w+)`\s*\|\s*(?:`(\w+)`\s*:)?\s*(.*?)\s*\|\s*$")
 BAR_SOURCES = ("README.md", "docs/qa.md", "docs/devlog.md", "docs/gdd.md", "docs/art-bible.md")
-# A prosa já declara o mínimo. Sem isto o
-# bar lia a tabela e calava a regra.
-# Degrau no disco não é acabamento observado.
 BAR_FLOOR_MARK = re.compile(r"mínimo\*{0,2}\s+entre", re.IGNORECASE)
 
 
@@ -1048,9 +1036,6 @@ GATE_ROW = re.compile(
     r"^\|\s*`([\w-]+)`\s*\|\s*`([\w-]+)`\s*\|\s*`(\w+)`\s*\|\s*(.*?)\s*\|\s*$"
 )
 GATE_SOURCES = ("README.md", "docs/qa.md", "docs/devlog.md", "docs/release.md", "docs/prd.md")
-# A tabela já declara o gate. Sem isto o
-# gate lia a linha e calava o campo.
-# Linha no disco não é passagem concedida.
 
 
 def gate_declaration(project):
@@ -1218,9 +1203,6 @@ def gate_row_source(project):
     return None
 
 
-# O roteiro já recusa que o silêncio seja aprovação. Sem isto o
-# item do gate listava o pendente e calava a recusa.
-# Linha vazia no disco não é passagem.
 GATES_SILENCE = re.compile(r"silêncio não é aprovação")
 
 
@@ -1242,9 +1224,6 @@ def gate_item_scope():
     )
 
 
-# O roteiro já recusa que must_meet seja dispensável. Sem isto o
-# critério copiava o tipo e calava a recusa.
-# Linha no disco não é passagem.
 GATES_GUIDE = FRAMEWORK / "references/gates.md"
 GATES_WAIVE = re.compile(r"não é dispensável")
 
@@ -1267,9 +1246,6 @@ def gate_criterion_scope():
     )
 
 
-# O roteiro já recusa que fora de escopo seja dispensa. Sem
-# isto o problema copiava o achado e calava a recusa.
-# Linha no disco não é passagem.
 GATES_OUT = re.compile(r"Fora de escopo não é dispensa")
 
 
@@ -1310,9 +1286,6 @@ def _gate_scope(project):
 
 CRAFT_ROW = re.compile(r"^\|\s*`([\w-]+)`\s*\|\s*`(\w+)`\s*\|\s*(.*?)\s*\|\s*$")
 CRAFT_SOURCES = GATE_SOURCES
-# A tabela já declara saída de escopo. Sem isto o
-# craft lia a linha e calava o estado.
-# Linha no disco não é ofício observado.
 CRAFT_OUT_MARK = re.compile(r"`out_of_scope`")
 
 
@@ -1420,9 +1393,6 @@ def craft_reading(project, gate=None):
     }
 
 
-# A pesquisa já recusa ser escada de acabamento. Sem isto o
-# item do craft listava o checklist e calava a recusa.
-# Pesquisa no disco não é ofício observado.
 CRAFT_LADDER = re.compile(r"não é\s+uma escada")
 
 
@@ -1444,9 +1414,6 @@ def craft_item_scope():
     )
 
 
-# A pesquisa já recusa que o número sem definição seja
-# critério. Sem isto o problema copiava o achado e
-# calava a recusa. Pesquisa no disco não é ofício.
 CRAFT_RESEARCH = FRAMEWORK / "references/observable-criteria-research.md"
 CRAFT_DEFINITION = re.compile(r"sem definição declarada não é critério")
 
@@ -1513,8 +1480,6 @@ ROLE_FOLDERS = ("public/sfx", "assets/sfx", "sfx", "audio", "public/audio")
 ROLE_EXTENSIONS = {".wav", ".ogg", ".mp3", ".flac", ".m4a", ".webm"}
 SOUNDS_OPEN = re.compile(r"(?:export\s+)?const\s+SOUNDS\s*=\s*\{")
 ROLE_OBJECT = re.compile(r"^([A-Za-z_][\w]*)\s*:\s*\{")
-# O mixer já abaixa a cama no aviso. Sem isto o roles
-# lia o papel e calava o duck. Número no disco não é mix ouvida.
 ROLE_DUCK = re.compile(r"\bduckMs\s*:\s*(\d+)")
 ROLE_CODE_SUFFIXES = {".js", ".mjs", ".ts"}
 ROLE_MANIFESTS = ("sounds.json", "audio-roles.json", "docs/audio-roles.json")
@@ -1687,9 +1652,6 @@ def role_files(project, role):
     return present
 
 
-# A receita já soma as vozes. Sem isto o roles
-# lia SOUNDS e calava o mix. Soma no disco não é
-# mix ouvida.
 MIX_FILES = ("tools/mix.mjs", "tools/mix.js", "tools/mix.py")
 MIX_SUM = re.compile(r"soma as vozes", re.IGNORECASE)
 
@@ -1713,9 +1675,6 @@ def mix_sum_source(project):
     return None
 
 
-# A receita já desloca a voz. Sem isto o roles
-# lia SOUNDS e calava o sfx. Arquivo no disco
-# não é mix ouvida.
 SFX_FILES = (
     "tools/design-sfx.py",
     "tools/sfx.py",
@@ -1744,9 +1703,6 @@ def sfx_shift_source(project):
     return None
 
 
-# O tool já lê o PCM. Sem isto o roles
-# somava o mix e calava o wav. Bytes no
-# disco não são mix ouvida.
 WAV_FILES = ("tools/wav.mjs", "tools/wav.js", "tools/wav.py")
 WAV_READ = re.compile(r"Não decodifica compressão e não ouve", re.IGNORECASE)
 
@@ -1770,9 +1726,6 @@ def wav_read_source(project):
     return None
 
 
-# A receita já recusa que áudio AAA seja quantidade de arquivos. Sem isto o
-# item copiava a lista e calava a recusa.
-# Lista no disco não é mix.
 AUDIO_RECIPE = FRAMEWORK / "recipes/audio.md"
 AUDIO_QUANTITY = re.compile(r"não é quantidade de arquivos")
 
@@ -1850,9 +1803,6 @@ def roles_reading(project, root=None):
     }
 
 
-# O processo já recusa o reuso automático. Sem isto o
-# roles --fill sugeria o primeiro match e calava a recusa.
-# Arquivo no disco não é licença.
 PROCESS_REUSE_GUIDE = FRAMEWORK / "references/process.md"
 PROCESS_REUSE = re.compile(r"não é automaticamente reutilizável")
 
@@ -1956,9 +1906,6 @@ FEEL_KEY = re.compile(
     re.IGNORECASE,
 )
 FEEL_NOTE = re.compile(r"(perd[aã]o|gra[cç]a|contato|peso|feel|juice)", re.IGNORECASE)
-# O coil do dash já veste a corrente. Sem isto o feel
-# lia squash e calava o rumo que o corpo já marca.
-# Traço no disco não é peso percebido.
 HEADING_MARK = re.compile(
     r"if\s*\(\s*winding\s*\)[\s\S]{0,1200}?\.lineTo\([\s\S]{0,240}?\.stroke\("
 )
@@ -2086,9 +2033,6 @@ def observation_receipts(project, max_files=80):
     return found
 
 
-# A receita já recusa que o autor sugerido seja quem jogou. Sem isto o
-# item copiava o autor e calava a recusa.
-# Recibo no disco não é sessão.
 FEEL_RECIPE = FRAMEWORK / "recipes/feel.md"
 FEEL_AUTHOR = re.compile(r"autor sugerido no comando não é quem jogou")
 
@@ -2111,9 +2055,6 @@ def observation_item_scope():
     )
 
 
-# A receita já recusa que o valor seja constante universal. Sem isto o
-# item copiava o número e calava a recusa.
-# Número no disco não é lei.
 FEEL_UNIVERSAL = re.compile(r"não\s+constantes universais")
 
 
@@ -2145,10 +2086,6 @@ def feel_then(project):
     play = play_command(project, scripts, manager)
     if play:
         then["play"] = play
-    # O play/guide já nomeiam a partida do last-run.
-    # Sem isto o feel mandava só o serve nu — a seed
-    # do candidato ficava no disco e o comando calava.
-    # Endereço no disco não é peso percebido.
     href = seed_href(project)
     if href:
         then["seed"] = href
@@ -2159,9 +2096,6 @@ def feel_then(project):
 def feel_reading(project):
     project = Path(project)
     constants, sources = declared_feel_constants(project)
-    # O campo já marca prática, folga e fecho. Sem isto o
-    # comando lia só o CONFIG e calava as janelas da chuva.
-    # Número no disco não é peso percebido.
     windows, rain_sources = rain_window_constants(project)
     seen = {item["key"] for item in constants}
     for item in windows:
@@ -2279,9 +2213,6 @@ def heading_mark_source(project):
     return None
 
 
-# A porta já desloca o corpo. Sem isto o feel
-# lia CONFIG e calava a mostra. Pose no disco
-# não é peso percebido.
 ATTRACT_MOVE = re.compile(r"(?:export\s+)?function\s+attractMove\b")
 
 
@@ -2297,9 +2228,6 @@ def attract_move_source(project):
     return None
 
 
-# A receita já inclina o quadro. Sem isto o feel
-# lia lookAheadX e calava o laço. Lean no disco
-# não é peso percebido.
 LOOK_AHEAD = re.compile(r"(?:export\s+)?function\s+lookAhead\b")
 
 
@@ -2315,9 +2243,6 @@ def look_ahead_source(project):
     return None
 
 
-# O tool já exercita o perdão. Sem isto o feel
-# lia CONFIG e calava o probe. Conta no disco
-# não é peso percebido.
 PROBE_FILES = ("tools/probe.mjs", "tools/probe.js", "tools/probe.py")
 PROBE_BUFFERS = re.compile(
     r"não atribui peso percebido|janelas de perdão",
@@ -2344,9 +2269,6 @@ def probe_buffer_source(project):
     return None
 
 
-# A receita já senta a guarda. Sem isto o feel
-# lia squash e calava o sit. Pose no disco
-# não é peso percebido.
 BANK_SIT = re.compile(r"bankWindup\s*=\s*windup")
 
 
@@ -2364,9 +2286,6 @@ def bank_sit_source(project):
     return None
 
 
-# A receita já emite o land. Sem isto o feel
-# lia squash e calava o término. Pose no disco
-# não é peso percebido.
 LAND_DASH = re.compile(r"(?:export\s+)?function\s+landDash\b")
 
 
@@ -2431,9 +2350,6 @@ def _feel_scope(project):
     return scope
 
 
-# O painel e o live já nomeiam o vazio. Sem isto o
-# access lia região viva e calava o canvas da porta.
-# Texto no disco não é mix ouvido.
 CANVAS_AUDIO_GAP = re.compile(r"extra\.audio[\s\S]{0,400}?fillText\(\s*audio\b")
 
 
@@ -2449,9 +2365,6 @@ def canvas_audio_gap_source(project):
     return None
 
 
-# A receita já pede foco visível. Sem isto o access
-# lia knobs e calava o outline que a casca já declara.
-# Outline no disco não é sessão com o teclado.
 FOCUS_VISIBLE = re.compile(r":focus-visible")
 
 
@@ -2467,9 +2380,6 @@ def focus_visible_source(project):
     return None
 
 
-# A receita já amostra o stub. Sem isto o access
-# lia highContrast e calava o tool. Stub no disco
-# não é sessão com o modo ativo.
 CONTRAST_FILES = ("tools/contrast.mjs", "tools/contrast.js", "tools/contrast.py")
 CONTRAST_STUB = re.compile(r"pixels depois do\s+draw\(\)|não aprova contraste", re.IGNORECASE)
 
@@ -2493,9 +2403,6 @@ def contrast_stub_source(project):
     return None
 
 
-# A receita já pede o aviso. Sem isto o access
-# lia região viva e calava o perigo que o live
-# já anuncia. Texto no DOM não é sessão.
 THREAT_LIVE = re.compile(r"perigo à frente")
 
 
@@ -2513,9 +2420,6 @@ def threat_live_source(project):
     return None
 
 
-# A receita já pede a tabela viva. Sem isto o access
-# lia remap e calava o preenchimento. Tabela no
-# disco não é sessão.
 COMMANDS_PAINT = re.compile(r"(?:export\s+)?function\s+paintCommands\b")
 
 
@@ -2533,9 +2437,6 @@ def commands_table_source(project):
     return None
 
 
-# A receita já pede a legenda na porta. Sem isto o
-# access lia captions e calava o canvas da abertura.
-# Texto no disco não é sessão.
 CAPTION_DOOR = re.compile(r"drawTitle[\s\S]{0,1200}?drawCaptions")
 
 
@@ -2553,9 +2454,6 @@ def caption_door_source(project):
     return None
 
 
-# A pesquisa já recusa que acessibilidade seja gate de certificação. Sem isto o
-# item copiava a chave e calava a recusa.
-# Opção no disco não é certificação.
 A11Y_RESEARCH = FRAMEWORK / "references/gates-research.md"
 A11Y_CERT = re.compile(r"não é gate de certificação")
 
@@ -2644,9 +2542,6 @@ def access_reading(project):
     }
 
 
-# A receita e o canvas já pintam a recuperação. Sem isto o
-# save lia persistLine e calava a porta. Texto no disco
-# não é aba fechada.
 CANVAS_RECOVERY = re.compile(r"settingsLine[\s\S]{0,800}?fillText\(\s*recovered\b")
 
 
@@ -2662,9 +2557,6 @@ def canvas_recovery_source(project):
     return None
 
 
-# A receita já grava o hold no fechamento. Sem isto o
-# save lia persistLine e calava o gancho. Gancho no
-# disco não é aba fechada.
 UNLOAD_HOLD = re.compile(
     r"addEventListener\(\s*[\"']beforeunload[\"']",
     re.IGNORECASE,
@@ -2685,9 +2577,6 @@ def unload_hold_source(project):
     return None
 
 
-# A receita já verifica a gravação. Sem isto o
-# save lia persistLine e calava o estágio. Escrita
-# no disco não é aba fechada.
 VERIFIED_WRITE = re.compile(r"const staging = `\$\{key\}\.tmp`")
 
 
@@ -2778,9 +2667,6 @@ def budget_receipts(project):
     return found
 
 
-# A receita e o tool já cronometram a porta. Sem isto o
-# budget lia o script e calava o primeiro quadro.
-# Stub no disco não é dispositivo.
 BUDGET_DOOR = re.compile(r"title\.attract")
 
 
@@ -2803,9 +2689,6 @@ def budget_door_source(project):
     return None
 
 
-# A receita já pede a distribuição. Sem isto o budget
-# cronometrava a porta e calava o pior quadro.
-# Relato no disco não é dispositivo.
 BUDGET_PERCENTILE = re.compile(r"não a média|pior percentil", re.IGNORECASE)
 
 
@@ -2891,9 +2774,6 @@ def budget_reading(project):
             " O orçamento cronometra a porta (`title.attract`). "
             "Stub no disco não é dispositivo."
         )
-    # A receita já relata os bytes. Sem isto o budget
-    # cronometrava a porta e calava o size. Bytes no
-    # disco não são dispositivo.
     if ship_size_source(project):
         scope += (
             " O disco relata os bytes (`size`) sem teto. "
@@ -2974,17 +2854,9 @@ SHIP_TREE = (
     ("version", "VERSION.json"),
 )
 SHIP_TREE_NEEDED = ("index", "serve", "package", "version")
-# O export já copia src/. Sem isto o ship dizia completa
-# uma dist/ que perdeu o jogo. Nomear não executa.
 SHIP_PAYLOAD_DIRS = ("src",)
-# A receita e o tool já relatam os bytes. Sem isto o
-# ship lia a árvore e calava o tamanho. Bytes no disco
-# não são outra máquina.
 SIZE_FILES = ("tools/size.mjs", "tools/size.js", "tools/size.py")
 SIZE_BYTES = re.compile(r"sem teto", re.IGNORECASE)
-# A receita já declara o passo. Sem isto o ship
-# listava build e calava o tool. Empacotar no
-# disco não é outra máquina.
 EXPORT_FILES = ("tools/export.mjs", "tools/export.js", "tools/export.py")
 EXPORT_PACK = re.compile(r"não prova execução em outra máquina", re.IGNORECASE)
 
@@ -3090,10 +2962,6 @@ def rain_tables(project):
             if not name or name in seen:
                 continue
             seen.add(name)
-            # A porta já lê o teto do risco. Sem isto o art
-            # listava a mesa e calava o perigo que dusk e
-            # calm já separam. Número no disco não é
-            # comparação em movimento.
             row = {
                 "key": name,
                 "source": path.relative_to(project).as_posix(),
@@ -3147,9 +3015,6 @@ def rain_window_constants(project):
     return found, sources
 
 
-# A receita já nasce o look. Sem isto o art
-# listava paletas e calava o tool. Ferramenta
-# no disco não é comparação em movimento.
 LOOK_FILES = (
     "tools/new-look.mjs",
     "tools/new-look.js",
@@ -3158,9 +3023,6 @@ LOOK_FILES = (
     "tools/new-look.py",
 )
 LOOK_BIRTH = re.compile(r"Nasce um look|não inventa consumidor", re.IGNORECASE)
-# O look já recusa contraste. Sem isto o art
-# nascia a paleta e calava o alcance.
-# Alcance no disco não é comparação em movimento.
 LOOK_REACH = re.compile(r"é alcance,\s+não look", re.IGNORECASE)
 
 
@@ -3202,9 +3064,6 @@ def look_reach_source(project):
     return None
 
 
-# A receita já marca o trilho. Sem isto o art
-# listava paletas e calava o telegraph. Marca no
-# disco não é comparação em movimento.
 TELEGRAPH_DRAW = re.compile(r"(?:function\s+drawTelegraph)\b")
 
 
@@ -3222,9 +3081,6 @@ def telegraph_rail_source(project):
     return None
 
 
-# A receita já pinta a vinheta. Sem isto o art
-# listava paletas e calava o recorte. Recorte no
-# disco não é comparação em movimento.
 VIGNETTE_DRAW = re.compile(r"(?:function\s+drawVignette)\b")
 
 
@@ -3367,9 +3223,6 @@ def content_files(project):
     return found
 
 
-# A receita e o jogo já nomeiam o par. Sem isto o
-# content listava dusk e calm e calava `listMoods`.
-# Nome no disco não é volume.
 LIST_MOODS = re.compile(r"(?:export\s+)?function\s+listMoods\b")
 
 
@@ -3385,9 +3238,6 @@ def mood_pair_source(project):
     return None
 
 
-# A receita já nasce a mesa. Sem isto o content
-# listava dusk e calm e calava o table. Ferramenta
-# no disco não é volume.
 TABLE_FILES = (
     "tools/new-table.mjs",
     "tools/new-table.js",
@@ -3417,9 +3267,6 @@ def table_birth_source(project):
     return None
 
 
-# A receita já compartilha o migrate. Sem isto o
-# content listava dusk e calm e calava o loader.
-# Arquivo no disco não é volume.
 MIGRATE_TABLE = re.compile(r"(?:export\s+)?function\s+migrateTable\b")
 
 
@@ -3437,9 +3284,6 @@ def migrate_table_source(project):
     return None
 
 
-# A receita já nasce look e chuva. Sem isto o
-# start apontava then.pair e calava o tool.
-# Ferramenta no disco não é alguém de fora.
 PAIR_FILES = (
     "tools/new-pair.mjs",
     "tools/new-pair.js",
@@ -3630,9 +3474,6 @@ def ship_size_source(project):
     return None
 
 
-# A receita já imprime o banner. Sem isto o ship
-# relata dist/ e calava o serve. Banner no disco
-# não é outra máquina.
 SERVE_FILES = ("tools/serve.mjs", "tools/serve.js", "tools/serve.py")
 SERVE_EXPORT = re.compile(
     r"Árvore exportada\. Servir aqui não é outra máquina",
@@ -3659,9 +3500,6 @@ def ship_serve_source(project):
     return None
 
 
-# O serve já recusa produção. Sem isto o play
-# apontava o url e calava o aviso. Serve no
-# disco não é publicação.
 SERVE_PRODUCTION = re.compile(r"Não é servidor de produção", re.IGNORECASE)
 
 
@@ -3703,9 +3541,6 @@ def ship_export_source(project):
     return None
 
 
-# O export já recusa file://. Sem isto o ship
-# empacotava a árvore e calava o protocolo.
-# Recusar no disco não é outra máquina.
 EXPORT_FILE = re.compile(r"file://")
 
 
@@ -3728,9 +3563,6 @@ def ship_file_source(project):
     return None
 
 
-# A receita já recusa que a identidade seja outra máquina.
-# Sem isto a árvore copiava as partes e calava a recusa.
-# Árvore no disco não é entrega.
 SHIP_IDENTITY = re.compile(r"Identidade do artefato não é outra máquina")
 
 
@@ -3752,9 +3584,6 @@ def ship_tree_scope():
     )
 
 
-# A receita já recusa que o teste no editor demonstre o exportado.
-# Sem isto o manifesto copiava nome e versão e calava a recusa.
-# Manifesto no disco não é o jogo exportado.
 SHIP_EDITOR = re.compile(r"Um teste no editor não demonstra o jogo exportado")
 
 
@@ -3876,9 +3705,6 @@ FINDING_FIELDS = re.compile(
     r".{0,400}?"
     r"(?:^|\n)\s*(?:[-*]|\d+\.)?\s*\*?\*?(?:medi[cç][aã]o|measurement)\*?\*?\s*[:—]\s*\S"
 )
-# O Copiar já levava os quatro nomes. Sem isto o markdown
-# calava a faixa que a página já mostra. Número no disco
-# não é alguém de fora.
 FINDING_RUN_MARK = re.compile(
     r"(?:function\s+)?composeFinding\([\s\S]{0,800}?runFacts\("
 )
@@ -4032,9 +3858,6 @@ def last_run_curve(project):
     return facts or None
 
 
-# A receita já recusa que o aperto seja curva observada.
-# Sem isto a curva copiava never_banked e calava a recusa.
-# Número no disco não é sessão.
 CONTENT_SQUEEZE = re.compile(r"Aperto no disco não é curva observada")
 
 
@@ -4060,9 +3883,6 @@ TALLY_FIELDS = ("score", "collected", "missed", "hits", "banks")
 
 
 def last_run_tally(project):
-    # A faixa e o last-run já têm a conta. Sem isto o
-    # playtest nomeava curva e origem e calava os verbos.
-    # Número no disco não é alguém de fora.
     path = Path(project) / LAST_RUN
     if not path.is_file() or path.is_symlink():
         return None
@@ -4086,9 +3906,6 @@ def last_run_tally(project):
     return facts or None
 
 
-# A pesquisa já recusa que cinco playtesters sejam critério.
-# Sem isto a conta copiava os verbos e calava a recusa.
-# Conta no disco não é sessão observada.
 PLAYTEST_FIVE = re.compile(r'"Cinco playtesters"\s+não\s+é\s+critério')
 
 
@@ -4199,9 +4016,6 @@ def attach_run_candidate(project, fields=None, source=None):
     return payload, path
 
 
-# A receita já grava a simulação. Sem isto o playtest
-# lia last-run e calava o tool. Traço no disco não é
-# alguém de fora.
 SESSION_FILES = ("tools/session.mjs", "tools/session.js", "tools/session.py")
 SESSION_TRACE = re.compile(
     r"não some sob a simulação|não é sessão observada",
@@ -4228,9 +4042,6 @@ def session_sim_source(project):
     return None
 
 
-# A página já pede o recado. Sem isto o playtest
-# dizia que a página escreve e calava a rota.
-# Texto no disco não é alguém de fora.
 NOTE_POST = re.compile(r"pathname === NOTE_ROUTE")
 
 
@@ -4279,10 +4090,6 @@ def playtest_reading(project):
         scripts, _manager = project_commands(project)
     except (OSError, ValueError):
         scripts = {}
-    # O next já apontava finding_open. Sem isto o
-    # playtest mandava só o caminho relativo — o
-    # serve ficava no disco e o leitor calava.
-    # Endereço no disco não é alguém de fora.
     opened = finding_open(project, scripts)
     scope = (
         "Procura os quatro campos num documento ou num record de "
@@ -4447,9 +4254,6 @@ def finding_open(project, scripts=None, play=None, env=None):
     return f"{base.rstrip('/')}{href}"
 
 
-# O serve já prende o bind. Sem isto o
-# convite anunciava a rede e calava o HOST.
-# Bind no disco não é alguém de fora.
 SERVE_BIND = re.compile(r"HOST=127\.0\.0\.1 prende o bind")
 
 
@@ -4623,9 +4427,6 @@ def origin_record_complete(record):
     return all(nonempty(sfx_catalog.receipt_field(record, field)) for field in ORIGIN_FIELDS)
 
 
-# O esqueleto já pede o consumidor. Sem isto o
-# origins lia os três rótulos e calava o sidecar.
-# Consumidor no disco não é licença válida.
 SIDECAR_CONSUMER = re.compile(r"Consumidor\s*:", re.IGNORECASE)
 
 
@@ -4633,9 +4434,6 @@ def sidecar_names_consumer(text):
     return bool(text and SIDECAR_CONSUMER.search(text))
 
 
-# O roteiro já recusa que o sidecar sem rótulos declare. Sem
-# isto o problema copiava o achado e calava a recusa.
-# Recibo no disco não é licença.
 ORIGIN_LABELS = re.compile(r"Sidecar sem\s+os três rótulos")
 
 
@@ -5018,9 +4816,6 @@ def bar_reading(project):
     }
 
 
-# A barra já recusa que duas linhas se resolvam por precedência.
-# Sem isto o conflito copiava as fontes e calava a recusa.
-# Linha no disco não é acabamento.
 BAR_PRECEDENCE = re.compile(
     r"Duas linhas discordantes sobre a mesma dimensão não se resolvem por\s+precedência"
 )
@@ -5044,9 +4839,6 @@ def bar_conflict_scope():
     )
 
 
-# A barra já recusa que o degrau seja prazo. Sem isto o
-# item listava o degrau e calava a recusa.
-# Linha no disco não é calendário.
 BAR_DEADLINE = re.compile(r"Degraus não são prazos")
 
 
@@ -5068,9 +4860,6 @@ def bar_item_scope():
     )
 
 
-# A barra já recusa que o nome seja uma das dez. Sem isto o
-# problema copiava o achado e calava a recusa.
-# Linha no disco não é acabamento.
 BAR_TEN = re.compile(r"não é uma das dez")
 
 
@@ -5092,9 +4881,6 @@ def bar_problem_scope():
     )
 
 
-# A barra já recusa promover o degrau. Sem isto o
-# context apontava a guia e calava a recusa.
-# Guia no disco não é acabamento.
 BAR_GUIDE = FRAMEWORK / "references/production-bar.md"
 BAR_PROMOTE = re.compile(r"Nenhum comando promove um jogo a um degrau")
 
@@ -5142,9 +4928,6 @@ def production_bar(focus, stage=None, project=None):
     }
 
 
-# A receita já recusa que o nome seja API. Sem isto a
-# menção apontava o arquivo e calava a recusa.
-# Vocabulário no disco não é runtime.
 LIFECYCLE_API = re.compile(r"não uma API\s+implementada")
 
 
@@ -5165,9 +4948,6 @@ def capability_mention_scope():
     )
 
 
-# A barra já recusa que o determinismo seja capacidade.
-# Sem isto o item desconhecido copiava o estado e calava a recusa.
-# Lista no disco não é ciclo demonstrado.
 BAR_DETERMINISM = re.compile(r"Determinismo não é uma capacidade")
 
 
@@ -5537,9 +5317,6 @@ def scan(project, max_entries=2000, max_documents=64, max_bytes=64000):
     }
 
 
-# O README já aponta o serve. Sem isto o
-# scan lia as áreas e calava o ciclo.
-# Página no disco não é partida jogada.
 SCAN_CYCLE_FILES = ("README.md",)
 SCAN_CYCLE_MARK = re.compile(r"npm run serve")
 
@@ -5580,9 +5357,6 @@ def _scan_scope(project):
     return scope
 
 
-# A memória já recusa o adjetivo. Sem isto o scan
-# listava AGENTS.md e calava a recusa.
-# Memória no disco não é acabamento.
 AGENT_MEMORY = "AGENTS.md"
 AGENT_AAA = re.compile(r"Não chame o recorte de AAA")
 
@@ -5678,9 +5452,6 @@ def genre_prose_hits(line):
     return hits
 
 
-# O pacote já recusa que teste unitário prove o navegador. Sem isto o
-# context apontava o arquivo e calava a recusa.
-# Pacote no disco não é comportamento no aparelho.
 PACK_BROWSER = re.compile(
     r"teste unitário não prova\s+comportamento no navegador",
     re.IGNORECASE,
@@ -5941,9 +5712,6 @@ def select_packs(kind, genre, mentions, prose=()):
     }
 
 
-# O índice já recusa que o pacote certifique capacidade. Sem isto a
-# plataforma apontava o arquivo e calava a recusa.
-# Pacote no disco não é comportamento.
 PACKS_INDEX = FRAMEWORK / "packs/README.md"
 PACKS_CAPACITY = re.compile(r"não certifica capacidade")
 
@@ -5980,9 +5748,6 @@ def platform_scope(kind):
     return scope
 
 
-# O mapa já recusa que o pacote seja extração. Sem isto o
-# gênero apontava o arquivo e calava a recusa.
-# Convenção no disco não é repositório executado.
 SOURCES_EXTRACTION = re.compile(r"Não são extração\s+de repositório")
 
 
@@ -6018,9 +5783,6 @@ def genre_scope(genre):
     return scope
 
 
-# O mapa já recusa que a menção seja mecânica obrigatória.
-# Sem isto o campo copiava o valor e calava a recusa.
-# Campo no disco não é regra do jogo.
 SOURCES_MECHANIC = re.compile(r"mecânica obrigatória")
 
 
@@ -6042,9 +5804,6 @@ def genre_mention_scope():
     )
 
 
-# O roteiro já pede documentar sem consentimento. Sem isto o
-# context apontava o arquivo e calava a política.
-# Roteiro no disco não é base escrita.
 AUDIT_GUIDE = FRAMEWORK / "references/project-audit.md"
 AUDIT_CONSENT = re.compile(
     r"avisar e começar a documentar,\s*sem pedir\s+consentimento",
@@ -6071,9 +5830,6 @@ def documentation_audit_source(document_minimum):
     return None
 
 
-# O roteiro já recusa que a checagem seja daemon. Sem isto o
-# audit apontava o arquivo e calava a recusa.
-# Roteiro no disco não é interceptação.
 AUDIT_DAEMON = re.compile(r"não é um daemon nem um hook")
 
 
@@ -6095,9 +5851,6 @@ def audit_scope():
     )
 
 
-# O roteiro já recusa que reconstruir documentos comprove intenções. Sem isto o
-# candidato copiava o path e calava a recusa.
-# Candidato no disco não é autoria.
 AUDIT_INTENT = re.compile(r"não comprova intenções autorais")
 
 
@@ -6119,9 +5872,6 @@ def scan_candidate_scope():
     )
 
 
-# O roteiro já recusa que o local não percorrido seja inexistente. Sem isto o
-# scan contava documentos e calava a recusa.
-# Contagem no disco não é inventário.
 AUDIT_ABSENCE = re.compile(r"não percorrido não equivale\s+a conteúdo inexistente")
 
 
@@ -6143,9 +5893,6 @@ def coverage_scope():
     )
 
 
-# O mapa já recusa que a cobertura desigual seja acidente.
-# Sem isto o issue copiava o motivo e calava a recusa.
-# Recorte no disco não é falha.
 SOURCES_ACCIDENT = re.compile(r"não é acidente")
 
 
@@ -6167,9 +5914,6 @@ def coverage_issue_scope():
     )
 
 
-# A guia já recusa que preencher linhas certifique o jogo.
-# Sem isto o rascunho copiava o estado e calava a recusa.
-# Documento no disco não é o jogo.
 PREPRODUCTION_LINES = re.compile(r"preencher linhas não certifica o jogo")
 
 
@@ -6191,9 +5935,6 @@ def coverage_draft_scope():
     )
 
 
-# O contrato já recusa que o scanner certifique tokens. Sem isto a
-# área localizava o documento e calava a recusa.
-# Documento no disco não é aprovação artística.
 SYSTEM_GUIDE = FRAMEWORK / "references/game-design-system.md"
 SYSTEM_TOKENS = re.compile(r"não\s+certifica tokens")
 
@@ -6216,9 +5957,6 @@ def art_direction_scope():
     )
 
 
-# O contrato já recusa que a paleta compartilhada seja o sistema. Sem isto o
-# item copiava a chave e calava a recusa.
-# Lista no disco não é contrato.
 SYSTEM_PALETTE = re.compile(r"não é uma paleta compartilhada")
 
 
@@ -6240,9 +5978,6 @@ def art_palette_scope():
     )
 
 
-# A receita já recusa que a mesa seja volume. Sem isto o
-# item copiava a chave e calava a recusa.
-# Lista no disco não é comparação.
 VISUAL_RECIPE = FRAMEWORK / "recipes/visual.md"
 VISUAL_VOLUME = re.compile(r"Mesa no disco não é volume")
 
@@ -6265,9 +6000,6 @@ def art_rain_scope():
     )
 
 
-# A receita já recusa que o harness infira dependências. Sem isto a
-# área localizava o TDD e calava a recusa.
-# Receita no disco não é decisão.
 ARCHITECTURE_RECIPE = FRAMEWORK / "recipes/architecture.md"
 ARCHITECTURE_DEPS = re.compile(r"não infere dependências")
 
@@ -6290,9 +6022,6 @@ def architecture_area_scope():
     )
 
 
-# O roteiro já recusa que o recibo presente seja licença. Sem isto a
-# área localizava CREDITS e calava a recusa.
-# Área no disco não é concessão.
 GATES_LICENSE = re.compile(r"recibo presente não é licença")
 
 
@@ -6314,9 +6043,6 @@ def provenance_area_scope():
     )
 
 
-# O roteiro já recusa prescrever quantas pessoas. Sem isto a
-# área localizava o QA e calava a recusa.
-# Área no disco não é censo.
 QUALITY_PEOPLE = re.compile(r"não prescreve quantas pessoas")
 
 
@@ -6351,9 +6077,6 @@ def documentation_scope(document_minimum):
     return scope
 
 
-# O processo já nega que documento pronto seja PoC. Sem isto o
-# context apontava o arquivo e calava a recusa.
-# Fonte no disco não é jogo implementado.
 PROCESS_GUIDE = FRAMEWORK / "references/process.md"
 PROCESS_POC = re.compile(r"Documentos prontos não significam PoC executada")
 
@@ -6377,9 +6100,6 @@ def continuity_scope():
     )
 
 
-# O processo já recusa que sources_found comprove a fila.
-# Sem isto a fonte copiava o caminho e calava a recusa.
-# Fonte no disco não é backlog.
 CONTINUITY_QUEUE = re.compile(r"`sources_found`\s+não\s+comprova\s+fila\s+atual")
 
 
@@ -6401,9 +6121,6 @@ def continuity_source_scope():
     )
 
 
-# A guia já recusa preencher o checklist. Sem isto o
-# context apontava o arquivo e calava a recusa.
-# Guia no disco não é observação.
 FINISH_GUIDE = FRAMEWORK / "references/aaa-checklist.md"
 FINISH_FILL = re.compile(r"O harness não preenche o checklist")
 
@@ -6428,9 +6145,6 @@ def finish_scope():
     )
 
 
-# O processo já recusa que a etapa certifique o progresso. Sem isto o
-# context selecionava o recorte e calava a recusa.
-# Contexto no disco não é degrau.
 PROCESS_PROGRESS = re.compile(r"não certifica progresso")
 
 
@@ -6452,9 +6166,6 @@ def context_scope():
     )
 
 
-# A guia já recusa que a checagem seja validador semântico.
-# Sem isto o issue copiava o parse e calava a recusa.
-# Parse no disco não é o jogo.
 PREPRODUCTION_SEMANTIC = re.compile(r"não é validador semântico de\s+PRD/GDD")
 
 
@@ -7054,9 +6765,6 @@ def template(stage, project, output=None):
     return text
 
 
-# O molde já recusa publicar. Sem isto o
-# template emitia rascunho e calava a recusa.
-# Molde no disco não é autorização.
 TEMPLATE_PUBLISH = re.compile(
     r"não autoriza publicar|não concedida neste template",
     re.IGNORECASE,
@@ -7464,9 +7172,6 @@ def cycle_then(project, play, starter=None):
     return then
 
 
-# O roteiro já recusa que o mural seja onboarding. Sem isto o
-# passo de jogar copiava o verbo e calava a recusa.
-# Texto no disco não é a primeira ação.
 QUALITY_ONBOARDING = re.compile(r"bloqueia o jogo não é onboarding")
 
 
@@ -7487,9 +7192,6 @@ def play_step_scope():
     )
 
 
-# A receita já recusa que o screenshot comprove feel. Sem isto o
-# passo de gravar copiava o note e calava a recusa.
-# Recibo no disco não é peso percebido.
 FEEL_SCREENSHOT = re.compile(r"Screenshot não comprova feel")
 
 
@@ -7510,9 +7212,6 @@ def note_step_scope():
     )
 
 
-# O processo já recusa que o comando abra o jogo. Sem isto o
-# passo de abrir copiava o start e calava a recusa.
-# Nome no disco não é partida.
 PROCESS_OPEN = re.compile(r"Nomear o comando não abre")
 
 
@@ -7824,9 +7523,6 @@ def starter_manifest(starter):
 
 
 CYCLE_KEYS = ("verb", "door", "move", "dash", "bank", "hand", "touch", "pad", "look", "spawn", "mood", "seed", "speed", "invite")
-# O manifesto já declara o relógio. Sem isto o
-# guide lia o ciclo e calava o `speed`.
-# Frase no disco não é partida observada.
 CYCLE_SPEED_MARK = re.compile(r'"speed"\s*:\s*"')
 
 
@@ -8233,10 +7929,6 @@ def init(destination, starter, title=None, documents=True, idea=None):
     commands.append(note_command(destination))
     then = cycle_then(destination, play, starter)
     runtime = node_runtime(play)
-    # O start já nomeava a superfície. Sem isto o init
-    # plantava e calava — quem segue o caminho com
-    # rascunhos tinha de achar o play depois. Nomear
-    # não serve e não observa.
     prompt = cycle_prompt(
         play, then, cycle, False, url, runtime, fantasy, opens,
         playtest_command(destination),
@@ -8556,8 +8248,6 @@ def require_project_destination(explicit=None, root=None):
 # Teto do nome derivado da frase. Mais que isso vira caminho ilegível;
 # menos obriga a inventar o resto. A pasta só existe depois do `start`.
 IDEA_SLUG_LIMIT = 48
-# A recusa explicava --idea e calava o comando que o README
-# já imprime. Nomear não cria.
 START_IDEA_EXAMPLE = "atravessar estilhaços para guardar a corrente"
 
 
@@ -8756,9 +8446,6 @@ def tool_report(name, args=("--version",), timeout=15):
 
 STARTER_NODE_MAJOR = 20
 
-# O package já pede Node. Sem isto o doctor
-# lia a major do PATH e calava o engines.
-# Pedido no disco não é binário no PATH.
 STARTER_PACKAGE = "package.json"
 STARTER_ENGINES = re.compile(
     r'"engines"\s*:\s*\{[^{}]*"node"\s*:',
@@ -8786,13 +8473,7 @@ def starter_engines_source():
     return None
 
 
-# O manifesto já declara as trocas. Sem isto o
-# doctor lia a integridade e calava o campo.
-# Manifesto no disco não é projeto criado.
 STARTER_SUBSTITUTIONS = re.compile(r'"substitutions"\s*:\s*\[')
-# O package já declara o módulo. Sem isto o
-# init copiava o manifesto e calava o `type`.
-# Tipo no disco não é runtime instalado.
 PACKAGE_MODULE = re.compile(r'"type"\s*:\s*"module"')
 
 
@@ -8889,9 +8570,6 @@ def skill_targets(root):
     return [root / ".agents/skills/game-dev/SKILL.md", root / ".claude/skills/game-dev/SKILL.md"]
 
 
-# A skill já recusa que AAA seja tier de publisher. Sem isto o
-# atalho copiava o hash e calava a recusa.
-# Atalho no disco não é orçamento.
 SKILL_FILE = FRAMEWORK / "SKILL.md"
 SKILL_PUBLISHER = re.compile(r"não tier de publisher")
 
@@ -8914,9 +8592,6 @@ def skill_target_scope():
     )
 
 
-# O mapa já recusa que a ausência seja evidência negativa.
-# Sem isto o check copiava o estado e calava a recusa.
-# Lista no disco não é laboratório.
 SOURCES_MAP = FRAMEWORK / "references/sources.md"
 STUDIES_ABSENCE = re.compile(r"não é evidência\s+negativa")
 
@@ -8939,9 +8614,6 @@ def doctor_check_scope():
     )
 
 
-# O README já imprime o exemplo. Sem isto o
-# doctor.then colava <fantasia> e calava a frase.
-# Frase no then não é pasta criada.
 README_FILE = FRAMEWORK / "README.md"
 
 
@@ -9175,9 +8847,6 @@ def doctor(root):
     }
 
 
-# A ambição já recusa que o harness seja motor. Sem isto o
-# then apontava o mapa e calava a recusa.
-# Convite no then não é runtime.
 AMBITION_ENGINE = re.compile(r"não é um motor AAA")
 
 
@@ -9212,9 +8881,6 @@ def doctor_then(ready, starters, empty):
     return report
 
 
-# O processo já pede uma ação recomendada. Sem isto o
-# next propunha e calava o pedido.
-# Proposta no disco não é autorização.
 NEXT_PROCESS = FRAMEWORK / "references/process.md"
 NEXT_ACTION = re.compile(r"uma ação recomendada")
 
@@ -9239,9 +8905,6 @@ def next_scope():
     )
 
 
-# O roteiro já recusa que o comando crie o jogo. Sem isto a
-# proposta copiava a ação e calava a recusa.
-# Proposta no disco não é pasta criada.
 PREPRODUCTION_CREATE = re.compile(r"não preenche design")
 
 
@@ -9262,9 +8925,6 @@ def proposal_scope():
     )
 
 
-# O processo já recusa fabricar tarefa para cumprir o formato.
-# Sem isto a alternativa copiava a ação e calava a recusa.
-# Lista no disco não é backlog.
 PROCESS_TASK = re.compile(r"não fabrique uma tarefa")
 
 
@@ -9844,9 +9504,6 @@ def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-# O processo já recusa garantir o mérito. Sem isto o
-# check-plan validava a forma e calava a recusa.
-# Forma no disco não é adequação.
 PROCESS_MERIT = re.compile(r"não garantem mérito")
 
 
@@ -9916,9 +9573,6 @@ def check_plan(plan, root):
     return errors
 
 
-# O roteiro já recusa que o HEAD substitua o julgamento. Sem isto
-# o version relatava o HEAD e calava a recusa.
-# Identidade no disco não é avaliação.
 JUDGMENT_GUIDE = FRAMEWORK / "references/quality.md"
 VERSION_JUDGMENT = re.compile(r"não substitui o julgamento")
 
@@ -9993,9 +9647,6 @@ def verify_scope():
     )
 
 
-# A ambição já recusa que o recibo comprove diversão. Sem isto o
-# comando copiava o exit code e calava a recusa.
-# Log no disco não é experiência.
 AMBITION_FUN = re.compile(r"não comprova diversão")
 
 
@@ -10017,9 +9668,6 @@ def verify_command_scope():
     )
 
 
-# O processo já recusa que claimed seja verified. Sem isto o
-# verify alegava a capacidade e calava a recusa.
-# Alegação no disco não é cobertura.
 PROCESS_CLAIMED = re.compile(r"claimed` não é `verified")
 
 
@@ -10115,9 +9763,6 @@ def parse_fields(pairs):
     return fields
 
 
-# O roteiro já recusa medir os critérios. Sem isto o
-# record gravava o recibo e calava a recusa.
-# Recibo no disco não é observação.
 QUALITY_GUIDE = FRAMEWORK / "references/quality.md"
 QUALITY_MEASURE = re.compile(r"O harness não os\s+mede")
 
@@ -10140,9 +9785,6 @@ def record_scope():
     )
 
 
-# O roteiro já recusa que o screenshot isolado comprove animação. Sem isto o
-# anexo copiava o hash e calava a recusa.
-# Anexo no disco não é controle.
 QUALITY_STILL = re.compile(r"não comprova animação")
 
 
