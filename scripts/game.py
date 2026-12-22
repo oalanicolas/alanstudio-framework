@@ -5603,9 +5603,9 @@ def pinned_skill(name, entry):
     return (
         f"---\nname: {name}\ndescription: \"{description}\"\nargument-hint: \"{hint}\"\nuser-invocable: true\n---\n\n"
         f"{PIN_MARKER}\n\n"
-        f"Atalho fixado para `$game-dev {name}`.\n\n"
-        f"Invoque `$game-dev {name}` passando os argumentos recebidos aqui: leia a skill em `{FRAMEWORK / 'SKILL.md'}`, "
-        f"cumpra a preparação (contexto, escala) e siga a referência do comando em `{reference}`.\n"
+        f"Atalho fixado para o comando `{name}` da skill `game-dev`.\n\n"
+        f"Leia a skill em `{FRAMEWORK / 'SKILL.md'}`, cumpra a preparação (contexto, escala) e siga a referência do "
+        f"comando em `{reference}`, com os argumentos recebidos aqui como alvo e recorte.\n"
     )
 
 
@@ -5632,7 +5632,7 @@ def pin(root, name):
     return {
         "command": name, "created": created, "skipped": skipped,
         "invoke": f"/{name}" if created else None,
-        "scope": "Cria um atalho que redireciona para `$game-dev <comando>`; não copia a skill nem altera a referência do comando.",
+        "scope": "Cria um atalho que redireciona para o comando da skill `game-dev`; não copia a skill nem altera a referência do comando.",
     }
 
 
@@ -6278,6 +6278,17 @@ def brief_context(full, root, output):
     if module:
         result["workspace_module"] = {key: module[key] for key in ("id", "path", "state", "get_command")
                                       if key in module and (key != "get_command" or module.get("state") != "present")}
+    # O que muda a conduta sai na tela: quem lê só o resumo não pode perder a auditoria obrigatória.
+    audit = (full.get("foundation") or {}).get("audit") or {}
+    genre = (full.get("packs") or {}).get("genre") or {}
+    result["decide"] = {
+        "audit_required": audit.get("required"), "audit_deferred": audit.get("deferred"),
+        "documentation": (full.get("documentation") or {}).get("action"),
+        "scale": (full.get("scale") or {}).get("name"),
+        "genre": genre.get("name"), "genre_suggested": genre.get("suggested") or [],
+    }
+    if audit.get("required"):
+        result["decide"]["audit_notice"] = audit.get("notice")
     result["instructions"] = [short(path) for path in full.get("instructions") or []]
     records = [short(path) for path in full.get("records") or []]
     result["records"] = records[:10] + ([f"… mais {len(records) - 10} em records"] if len(records) > 10 else [])
@@ -6744,8 +6755,6 @@ def context(project, focus, stage=None, studies_root=None, event="task", root=No
         ],
         "scope": context_scope(),
     }
-
-
 
 
 def template(stage, project, output=None):
@@ -8566,6 +8575,17 @@ def session_line(then):
     return f"Sessão: {command}. Simulação não é partida observada. "
 
 
+def skill_install_fix(stale, source):
+    """Comando que instala ou atualiza a skill no host presente; sem host, no primeiro da lista."""
+    paths = [Path(item["path"]) for item in stale]
+    target = next((path for path in paths if path.parents[2].is_dir()), paths[0])
+    folder = target.parent
+    if folder.is_dir():
+        return f"cp {shlex.quote(str(source))} {shlex.quote(str(target))}"
+    return (f"mkdir -p {shlex.quote(str(folder.parent))} && "
+            f"ln -s {shlex.quote(str(source.parent))} {shlex.quote(str(folder))}")
+
+
 def skill_targets(root):
     return [root / ".agents/skills/game-dev/SKILL.md", root / ".claude/skills/game-dev/SKILL.md"]
 
@@ -8731,7 +8751,7 @@ def doctor(root):
         installed.append({
             "path": str(target),
             "status": state,
-            "link": target.is_symlink() or None,
+            "link": target.is_symlink() or target.parent.is_symlink() or None,
             "scope": skill_target_scope(),
         })
     current = [item for item in installed if item["status"] == "current"]
@@ -8742,10 +8762,9 @@ def doctor(root):
         + (" · symlink conta como vigente enquanto aponta para ele" if any(item["link"] for item in current) else ""),
         # `cp` sozinho falha quando a pasta do atalho ainda não existe, que é o
         # caso mais comum: correção proposta tem de rodar como está.
-        None if current or not stale else (
-            f"mkdir -p {shlex.quote(str(Path(stale[0]['path']).parent))} && "
-            f"cp {shlex.quote(str(source))} {shlex.quote(str(stale[0]['path']))}"
-        ),
+        # Pasta ausente recebe o vínculo da pasta inteira: a skill aponta para
+        # `references/`, `commands/` e `scripts/`, que o SKILL.md sozinho não leva.
+        None if current or not stale else skill_install_fix(stale, source),
     )
 
     projects = discover(root) if root.is_dir() else []

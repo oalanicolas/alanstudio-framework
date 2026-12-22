@@ -10632,11 +10632,19 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
         checks = {check["name"]: check for check in game.doctor(self.root)["checks"]}
         argv = shlex.split(checks["skill"]["fix"])
         self.assertEqual(argv[:2], ["mkdir", "-p"])
-        self.assertEqual(argv[3:6], ["&&", "cp", str(game.FRAMEWORK / "SKILL.md")])
-        self.assertIn(str(self.root), argv[6])
+        self.assertEqual(argv[3:7], ["&&", "ln", "-s", str(game.FRAMEWORK)])
+        self.assertIn(str(self.root), argv[7])
         run = subprocess.run(["/bin/sh", "-c", checks["skill"]["fix"]], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual({check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["status"], "ok")
+        # O SKILL.md aponta para arquivos vizinhos: instalar só ele deixava todo link quebrado.
+        for relative in ("references/routing.md", "commands/craft.md", "scripts/game.py"):
+            self.assertTrue((Path(argv[7]) / relative).is_file(), relative)
+
+    def test_the_skill_fix_targets_the_host_that_exists(self):
+        (self.root / ".claude").mkdir()
+        fix = {check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["fix"]
+        self.assertEqual(shlex.split(fix)[-1], str(self.root / ".claude/skills/game-dev"))
 
     def test_the_proposal_runs_as_written_when_it_is_a_harness_command(self):
         self.package()
