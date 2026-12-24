@@ -9,27 +9,30 @@ mkdir -p "$state"
 
 # Identidade do conteúdo, com ou sem commit: turno que não mudou arquivo não paga a suíte.
 cp "$(git rev-parse --git-path index)" "$state/index" 2>/dev/null
-GIT_INDEX_FILE="$state/index" git add -A >/dev/null 2>&1
-tree="$(GIT_INDEX_FILE="$state/index" git write-tree)"
-[ "$tree" = "$(git rev-parse -q --verify 'origin/main^{tree}')" ] && exit 0
+# Se o git não consegue medir (repositório aninhado sem commit, por exemplo), a árvore fica vazia e a suíte roda.
+tree="$(export GIT_INDEX_FILE="$state/index"; git add -A >/dev/null 2>&1 && git write-tree 2>/dev/null)"
+[ -n "$tree" ] && [ "$tree" = "$(git rev-parse -q --verify 'origin/main^{tree}')" ] && exit 0
 
 warn() { echo '{"systemMessage": "scripts/check.py ainda falha: '"$1"'"}'; exit 0; }
 
 # Mesmo conteúdo da última vez: passou, ou o Claude já viu a falha e explicou em vez de corrigir.
-if [ "$tree" = "$(cat "$state/tree" 2>/dev/null)" ]; then
+if [ -n "$tree" ] && [ "$tree" = "$(cat "$state/tree" 2>/dev/null)" ]; then
   [ -e "$state/tries" ] && warn "nada mudou desde a última tentativa"
   exit 0
 fi
-echo "$tree" > "$state/tree"
 
-if python3 scripts/check.py > "$state/log" 2>&1 < /dev/null; then
+python3 scripts/check.py > "$state/log" 2>&1 < /dev/null
+result=$?
+# Só depois do resultado: verificação interrompida não pode contar como feita.
+echo "$tree" > "$state/tree"
+if [ "$result" -eq 0 ]; then
   rm -f "$state/tries"
   exit 0
 fi
 
 echo x >> "$state/tries"
 if [ "$(wc -l < "$state/tries")" -gt 3 ]; then
-  rm -f "$state/tries"
+  : > "$state/tries"  # zera a conta, mas a falha continua conhecida
   warn "três correções não bastaram"
 fi
 

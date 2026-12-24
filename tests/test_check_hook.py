@@ -68,6 +68,32 @@ class StopHookTest(unittest.TestCase):
         self.assertEqual(codes, [2, 2, 0])
         self.assertIn("três correções", json.loads(last.stdout)["systemMessage"])
 
+    def test_an_interrupted_check_is_not_taken_as_done(self):
+        check = self.repo / "scripts/check.py"
+        original = check.read_text()
+        check.write_text("import os, signal\nos.kill(os.getppid(), signal.SIGKILL)\n")
+        self.assertNotIn(self.stop().returncode, (0, 2))
+        self.assertFalse((self.repo / ".git/on-stop/tree").exists())
+        check.write_text(original)
+        (self.repo / "a.txt").write_text("outro\n")
+        self.assertEqual((self.stop().returncode, self.rounds()), (0, 1))
+
+    def test_content_git_cannot_measure_is_checked_and_still_lets_go(self):
+        nested = self.repo / "aninhado"
+        nested.mkdir()
+        subprocess.run(["git", "init", "-q"], cwd=nested, check=True)
+        (self.repo / "a.txt").write_text("quebrado\n")
+        self.assertEqual([self.stop().returncode for _ in range(4)], [2, 2, 2, 0])
+        self.assertEqual(self.rounds(), 4)
+
+    def test_giving_up_does_not_erase_the_failure(self):
+        for attempt in range(4):
+            (self.repo / "a.txt").write_text(f"quebrado {attempt}\n")
+            self.stop()
+        again = self.stop()
+        self.assertEqual((again.returncode, self.rounds()), (0, 4))
+        self.assertIn("ainda falha", json.loads(again.stdout)["systemMessage"])
+
     def test_the_project_settings_point_at_the_hook(self):
         settings = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
         hook = settings["hooks"]["Stop"][0]["hooks"][0]
