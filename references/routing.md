@@ -2,7 +2,7 @@
 
 Distinga o pedido antes de navegar:
 
-- **Só `$game-dev`, sem pedido:** recomendações por contexto e menu abaixo; não executar.
+- **Só a skill, sem pedido:** recomendações por contexto e menu abaixo; não executar.
 - **Dúvida sobre como trabalhar:** explicar o fluxo pertinente, consultando suas
   referências. Executar apenas se a pessoa também pedir a ação.
 - **Pedido concreto em linguagem comum:** carregar a referência pela intenção e
@@ -21,8 +21,8 @@ pertinentes ao comando escolhido; não descubra todos os jogos para corrigir um 
    `python3 scripts/game.py doctor --root <laboratório>` uma vez.
 2. Sem projeto identificável, rode `discover --root <laboratório>`. A ordem é a do
    disco, não uma prioridade. Se não houver jogo, recomende `init`; não o execute.
-3. Com um projeto definido, rode `context <projeto> --focus <foco>` e leia o JSON
-   inteiro. Para escolher continuidade, use `next <projeto> --focus <foco>` apenas
+3. Com um projeto definido, rode `context <projeto> --focus <foco> --brief` e abra as
+   demais chaves em `full` só quando a decisão pedir. Para escolher continuidade, use `next <projeto> --focus <foco>` apenas
    quando o pedido realmente for “o que vem agora?”.
 4. Não repita detector, `doctor`, `discover` ou `context` se a saída vigente já está
    na conversa.

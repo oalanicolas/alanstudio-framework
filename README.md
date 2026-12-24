@@ -32,7 +32,7 @@ curto para experimentar. Conte o que aconteceu; o agente registra e recomenda a
 próxima melhoria. Planejamento pedido isoladamente termina em plano.
 
 Os comandos abaixo são ferramentas do agente e também podem ser usados diretamente.
-`$game-dev` sozinho apresenta navegação; um pedido concreto segue o fluxo da intenção.
+A skill `game-dev` sozinha apresenta navegação; um pedido concreto segue o fluxo da intenção.
 A [condução do criador](references/creative-workflow.md#conduzir-quem-está-criando)
 adapta a forma de aplicação da Impeccable ao trabalho com jogos. Testes do CLI não
 comprovam por si só que essa condução funcionou numa conversa ou partida.
@@ -65,7 +65,7 @@ direção de arte aparece no disco, se o conteúdo saiu do código e se existe
 passo de empacotar. `signals` nomeia os mesmos flags que o `next` usa
 para o primeiro ciclo, o ofício, o feel sem recibo, o achado sem forma,
 o convite, a origem sem recibo e as lacunas de dimensão — sem propor e
-sem ranquear. Se o package declara os scripts, o `discover` nomeia os scripts que o package já declara. Lista no disco não é passo executado. Sem chave `scripts`. Se o roteiro recusa que o documento comprove qualidade, o `discover` nomeia a qualidade que o roteiro já recusa. Conta no disco não é acabamento. Sem chave `qualidade`. Sinal
+sem ranquear. Sinal
 verdadeiro não é partida jogada. Lista de arquivo sem recibo não é
 licença. Lista de chave ausente não é alcance observado. É essa diferença que
 uma listagem de caminho e tipo apagava — três jogos em estados incomparáveis saíam
@@ -85,9 +85,9 @@ python3 scripts/game.py start --idea "atravessar estilhaços para guardar a corr
 python3 scripts/game.py start /caminho/do/laboratorio/meu-jogo --starter canvas-arcade --idea "atravessar estilhaços para guardar a corrente"
 ```
 
-Sem caminho, `--idea` nomeia e cria a pasta (ao lado do framework se o start corre de dentro desta árvore; no diretório atual se corre de fora). `guide --idea` continua só no comando, não no disco. O JSON devolve `open` (o comando de agora, igual a `play`), `then.note` (o próximo comando do harness **depois** de uma partida), os mesmos `steps` do `guide` com o passo 1 feito e, se o starter declara, `cycle` (verbo, porta, teclas, cluster de uma mão, toque, controle e as queries de look, chuva, par, seed, relógio e convite). Se o projeto — ou o starter, antes do destino existir — declara as ferramentas, `then` também nomeia `pair`, `look`, `table` e `sfx`. Se o `tools/new-pair.*` nasce look e chuva, o `start` nomeia o par que o pair já nasce. Ferramenta no disco não é alguém de fora. Sem chave `pair` no recibo. Se declara `session`, `then` a aponta e o prompt a nomeia (`Sessão:`). Não executa e não observa. Se o disco tem last-run com seed, `then` aponta a seed e o convite; nomear o endereço não observa. O `note` do mapa sugere o autor do git ou do ambiente; não é quem jogou. Nomear o ofício não pinta. Depois de um recibo de observação, o prompt aponta esses três em vez de repetir só o primeiro ciclo. Não executa o jogo. `--idea` entra na abertura se houver `data/copy.json`. O `start` não planta os rascunhos; `--docs` os cria. O `init` continua plantando. A frase na tela não muda o verbo. `runtime` lê o `node` do PATH se o play pede npm ou node; sem 20+ o prompt avisa. Nomear não serve. Depois do `init`, `?look=dusk` ou `?look=calm` troca a paleta (campo e a página), `?spawn=dusk` ou `?spawn=calm` troca a chuva, `?mood=calm` ou `?mood=dusk` troca o par e `?invite=1` some a tabela — as quatro sem recomeçar o projeto. `?seed=<n>` abre essa partida e ignora o hold. `?speed=0.75` dilata o relógio da partida; 1 e fora da faixa somem. A página nomeia o par no select. Look ou chuva explícitos vencem o mood no próprio eixo. Trocar a chuva do par recomeça a partida; trocar só o look não. Ferramenta no disco não é alguém de fora nem mix ouvido.
+Sem caminho, `--idea` nomeia e cria a pasta (ao lado do framework se o start corre de dentro desta árvore; no diretório atual se corre de fora). `guide --idea` continua só no comando, não no disco. O JSON devolve `open` (o comando de agora, igual a `play`), `then.note` (o próximo comando do harness **depois** de uma partida), os mesmos `steps` do `guide` com o passo 1 feito e, se o starter declara, `cycle` (verbo, porta, teclas, cluster de uma mão, toque, controle e as queries de look, chuva, par, seed, relógio e convite). Se o projeto — ou o starter, antes do destino existir — declara as ferramentas, `then` também nomeia `pair`, `look`, `table` e `sfx`. Se declara `session`, `then` a aponta e o prompt a nomeia (`Sessão:`). Não executa e não observa. Se o disco tem last-run com seed, `then` aponta a seed e o convite; nomear o endereço não observa. O `note` do mapa sugere o autor do git ou do ambiente; não é quem jogou. Nomear o ofício não pinta. Depois de um recibo de observação, o prompt aponta esses três em vez de repetir só o primeiro ciclo. Não executa o jogo. `--idea` entra na abertura se houver `data/copy.json`. O `start` não planta os rascunhos; `--docs` os cria. O `init` continua plantando. A frase na tela não muda o verbo. `runtime` lê o `node` do PATH se o play pede npm ou node; sem 20+ o prompt avisa. Nomear não serve. Depois do `init`, `?look=dusk` ou `?look=calm` troca a paleta (campo e a página), `?spawn=dusk` ou `?spawn=calm` troca a chuva, `?mood=calm` ou `?mood=dusk` troca o par e `?invite=1` some a tabela — as quatro sem recomeçar o projeto. `?seed=<n>` abre essa partida e ignora o hold. `?speed=0.75` dilata o relógio da partida; 1 e fora da faixa somem. A página nomeia o par no select. Look ou chuva explícitos vencem o mood no próprio eixo. Trocar a chuva do par recomeça a partida; trocar só o look não. Ferramenta no disco não é alguém de fora nem mix ouvido.
 
-`guide` (também sem subcomando: `python3 scripts/game.py`) mapeia os três passos — start → jogar → `note` — sem executar nenhum. `open` é o comando de agora (o start se o destino ainda não existe, o play se já existe); `prompt` o nomeia para colar e também sai em stderr — o JSON fica no stdout. Se o starter declara o verbo e as teclas, o prompt as nomeia — inclusive a porta — antes do destino existir. Se o manifesto declara o relógio, o `guide` nomeia o relógio que o manifesto já declara. Frase no disco não é partida observada. Sem chave `speed`. Se o roteiro recusa que o mural seja onboarding, o `guide` nomeia o onboarding que o roteiro já recusa. Texto no disco não é a primeira ação. Sem chave `onboarding`. Se a receita recusa que o screenshot comprove feel, o `guide` nomeia o screenshot que a receita já recusa. Recibo no disco não é peso percebido. Sem chave `screenshot`. Se o processo recusa que o comando abra o jogo, o `guide` nomeia a abertura que o processo já recusa. Nome no disco não é partida. Sem chave `abertura`. Sem destino, a frase nomeia a pasta no comando do start (ao lado do framework se você está dentro desta árvore; no diretório atual se está fora). Não grava a frase nem cria a pasta. Sem destino, se o diretório atual é um jogo fora deste repositório, o mapa usa esse caminho. Na raiz deste repositório, sem `--idea` e sem caminho, o mapa recusa — o mesmo `sem destino` do `start`. A recusa nomeia o `start --idea` que este README já imprime. Nomear não cria. Não devolve mais `start '<destino>'`. De uma subpasta (o starter) ou de um jogo, o comando sem argumentos continua o mapa. O convite a começar na raiz leva a frase:
+`guide` (também sem subcomando: `python3 scripts/game.py`) mapeia os três passos — start → jogar → `note` — sem executar nenhum. `open` é o comando de agora (o start se o destino ainda não existe, o play se já existe); `prompt` o nomeia para colar e também sai em stderr — o JSON fica no stdout. Se o starter declara o verbo e as teclas, o prompt as nomeia — inclusive a porta — antes do destino existir. Sem destino, a frase nomeia a pasta no comando do start (ao lado do framework se você está dentro desta árvore; no diretório atual se está fora). Não grava a frase nem cria a pasta. Sem destino, se o diretório atual é um jogo fora deste repositório, o mapa usa esse caminho. Na raiz deste repositório, sem `--idea` e sem caminho, o mapa recusa — o mesmo `sem destino` do `start`. A recusa nomeia o `start --idea` que este README já imprime. Nomear não cria. Não devolve mais `start '<destino>'`. De uma subpasta (o starter) ou de um jogo, o comando sem argumentos continua o mapa. O convite a começar na raiz leva a frase:
 
 ```sh
 python3 scripts/game.py --idea "atravessar estilhaços para guardar a corrente"
@@ -102,7 +102,7 @@ python3 scripts/game.py play /caminho/do/laboratorio/meu-jogo
 python3 scripts/game.py open /caminho/do/laboratorio/meu-jogo
 ```
 
-`play` e `open` são o mesmo verbo. Se o play pede npm, o `package.json` tem dependências e `node_modules` falta, `then.install` nomeia `npm install`. Sem dependências a chave some. Nomear não instala. Se o serve recusa produção, o `play` nomeia a produção que o serve já recusa. Serve no disco não é publicação. Sem chave `produção`. `url` nomeia a superfície pedida (`http://localhost:8080/` quando o script é `serve` e não há `PORT`). Nomear não serve. Se o serve tenta abrir o navegador, o prompt nomeia a tentativa. Sem o marcador, pede Abrir. Nomear não abre. Com tela, o avanço abre a porta. Depois de uma partida, a página grava o recibo se você escrever; o próximo comando do harness continua `note`. O prompt nomeia o `playtest` que o `AGENTS.md` já cita. Só lê. Sem os quatro não é achado. Sem `then.playtest`. Nomear o leitor não observa. `note`, `next`, `feel` e `playtest` sem caminho usam o mesmo resolvedor. Se o disco tem last-run com seed, `then.seed` aponta `/?seed=<n>` e, se o candidato nomeou a chuva ou o look, junta a mesa e a paleta. `then.invite` aponta o convite com os mesmos eixos. Nomear o endereço não observa. Vestir a query não grava. A chuva da query não retoma o hold. Na porta e no fim a região viva nomeia a mesa e o look que a chuva já veste — spawn e normal somem. Na porta o telefone vê Jogar: toque sem ter apertado. Depois do tap a porta não chama o avanço de cima. `executed` fica `false`. `runtime` lê o `node` do PATH se o play pede npm ou node; sem 20+ o prompt avisa. `session` aponta a partida simulada se o manifesto a declara; o prompt a nomeia. Não executa e não observa. Nomear não serve. Não cria pasta e não serve. Achar o único jogo do laboratório também não executa e não sente. A frase de agora sai em stderr; encanar o stdout continua o recibo.
+`play` e `open` são o mesmo verbo. Se o play pede npm, o `package.json` tem dependências e `node_modules` falta, `then.install` nomeia `npm install`. Sem dependências a chave some. Nomear não instala. `url` nomeia a superfície pedida (`http://localhost:8080/` quando o script é `serve` e não há `PORT`). Nomear não serve. Se o serve tenta abrir o navegador, o prompt nomeia a tentativa. Sem o marcador, pede Abrir. Nomear não abre. Com tela, o avanço abre a porta. Depois de uma partida, a página grava o recibo se você escrever; o próximo comando do harness continua `note`. O prompt nomeia o `playtest` que o `AGENTS.md` já cita. Só lê. Sem os quatro não é achado. Sem `then.playtest`. Nomear o leitor não observa. `note`, `next`, `feel` e `playtest` sem caminho usam o mesmo resolvedor. Se o disco tem last-run com seed, `then.seed` aponta `/?seed=<n>` e, se o candidato nomeou a chuva ou o look, junta a mesa e a paleta. `then.invite` aponta o convite com os mesmos eixos. Nomear o endereço não observa. Vestir a query não grava. A chuva da query não retoma o hold. Na porta e no fim a região viva nomeia a mesa e o look que a chuva já veste — spawn e normal somem. Na porta o telefone vê Jogar: toque sem ter apertado. Depois do tap a porta não chama o avanço de cima. `executed` fica `false`. `runtime` lê o `node` do PATH se o play pede npm ou node; sem 20+ o prompt avisa. `session` aponta a partida simulada se o manifesto a declara; o prompt a nomeia. Não executa e não observa. Nomear não serve. Não cria pasta e não serve. Achar o único jogo do laboratório também não executa e não sente. A frase de agora sai em stderr; encanar o stdout continua o recibo.
 
 `serve` executa o que o `play` só aponta: sobe o servidor que o projeto já declara (`serve`, `start`, `dev` ou `preview`), em segundo plano, numa porta livre pedida ao sistema (`PORT`; scripts `vite` sem `--port` recebem a porta na linha de comando). Grava PID, porta, pasta, commit, comando e hora em `output/serve/` da raiz do laboratório, espera a URL responder 200 e só então a imprime, sozinha na primeira linha. Com `--json`, o mesmo resultado em JSON.
 
@@ -127,8 +127,7 @@ python3 scripts/game.py next /caminho/do/laboratorio/meu-jogo --focus feel
 templates, referências e pacotes), raiz, projetos reconhecidos, estudos, acervo
 sonoro, starters disponíveis e os atalhos de skill do host — vigente, desatualizado
 ou ausente, comparando conteúdo.
-Sem jogo reconhecido e com starter, `then.guide` aponta o mapa ideia→ciclo com `--idea`. Se o README imprime o exemplo, o `doctor` nomeia o exemplo que o README já imprime. Frase no then não é pasta criada. Sem chave `exemplo`. Se a ambição recusa que o harness seja motor, o `doctor` nomeia o motor que a ambição já recusa. Convite no then não é runtime. Sem chave `motor`. Se a skill recusa que AAA seja tier de publisher, o `doctor` nomeia o publisher que a skill já recusa. Atalho no disco não é orçamento. Sem chave `publisher`. Se o mapa recusa que a ausência seja evidência negativa, o `doctor` nomeia a ausência que o mapa já recusa. Lista no disco não é laboratório. Sem chave `ausência`. Sem frase a raiz recusa.
-Se o package pede Node, o `doctor` nomeia o engines que o package já declara. Pedido no disco não é binário no PATH. Sem chave `engines`. Nomear não instala. Se o manifesto declara as trocas, o `doctor` nomeia as substituições que o manifesto já declara. Manifesto no disco não é projeto criado. Sem chave `substitutions`.
+Sem jogo reconhecido e com starter, `then.guide` aponta o mapa ideia→ciclo com `--idea`. Sem frase a raiz recusa. Nomear não instala.
 Não cria e não executa. Sem starter, o aviso nomeia `start --idea`, não `init`.
 Symlink apontando para o `SKILL.md` deste repositório conta como vigente: é o
 atalho que não tem como ficar para trás. Não escreve nada; sinaliza bloqueio pelo
@@ -137,7 +136,7 @@ pasta do atalho.
 
 `init` copia um starter, troca pelo nome do projeto os valores que o
 `starter.json` dele declara e cria em `docs/` os rascunhos que ainda faltam —
-brief, gdd, mda, tdd, devlog e qa — além de `AGENTS.md` na raiz. Se o package declara o módulo, o `init` nomeia o módulo que o package já declara. Tipo no disco não é runtime instalado. Sem chave `type`. O MDA
+brief, gdd, mda, tdd, devlog e qa — além de `AGENTS.md` na raiz. O MDA
 nomeia a porta; brief e GDD já falavam e o cenário do MDA começava no
 campo. Nomear a abertura não observa. Documento
 vigente que o starter já trouxe (o art-bible do `canvas-arcade`) não é
@@ -153,7 +152,7 @@ etapa chegar. Não instala dependências, não toca no starter de origem e recus
 destino ocupado. `scan` reconhece o resultado no mesmo turno; o primeiro comando
 que `init` aponta é o que serve o jogo. `open`, `url` e `prompt` nomeiam
 a mesma superfície do `start` — o `prompt` também sai em stderr. Nomear
-não serve. `verify` roda os validadores do starter onde houver Node. Se o roteiro recusa aprovar a criatividade, o `verify` nomeia a criatividade que o roteiro já recusa. Recibo verde não é aprovação. Sem chave `criatividade`. Se a ambição recusa que o recibo comprove diversão, o `verify` nomeia a diversão que a ambição já recusa. Log no disco não é experiência. Sem chave `diversão`.
+não serve. `verify` roda os validadores do starter onde houver Node.
 
 `next` deriva **uma** proposta do estado no disco e ordena por dependência: módulo não baixado → sem
 destino → sem entrypoint → área não localizada → ciclo jogável ainda sem partida
@@ -163,7 +162,7 @@ acessibilidade sem opção
 → save sem versão → orçamento ausente → direção de arte ausente → conteúdo
 ainda no código → empacotar ainda sem passo → artefato incompleto → artefato de outro HEAD → árvore pronta para servir → rascunho → documento sem versão
 vigente → continuidade → sem instruções para o agente → validadores → origens sem
-recibo → gate → ofício → barra. Se o processo pede uma ação recomendada, o `next` nomeia a ação que o processo já pede. Proposta no disco não é autorização. Sem chave `ação`. Se o roteiro recusa que o comando crie o jogo, o `next` nomeia a criação que o roteiro já recusa. Proposta no disco não é pasta criada. Sem chave `criação`. Se o processo recusa fabricar tarefa para cumprir o formato, o `next` nomeia a fabricação que o processo já recusa. Lista no disco não é backlog. Sem chave `fabricação`. Depois de um `init` fresco — nove áreas com
+recibo → gate → ofício → barra. Depois de um `init` fresco — nove áreas com
 candidato, seis ainda rascunho (o art-bible do starter já vem vigente), e um script que abre o jogo — a primeira proposta
 é jogar o ciclo, não preencher os templates. Depois de um `start` — sem os seis rascunhos — a primeira proposta continua jogar o ciclo: jogo que abre não espera área localizada. Depois do recibo, se o projeto
 declara `pair`/`look`/`table`/`sfx` e ainda não nasceu look, chuva ou voz deslocada,
@@ -196,22 +195,29 @@ python3 scripts/game.py context /caminho/do/laboratorio/meu-jogo --focus create 
 ```
 
 O template `game-design`, preenchido, é reconhecido pelo `scan` como cobertura das
-nove áreas. `context` entrega o recorte de leitura e a checagem documental. Se o processo recusa que o hash seja leitura, o `git` nomeia a leitura que o processo já recusa. Identidade no disco não é inspeção. Sem chave `leitura`. Itens
+nove áreas. `context` entrega o recorte de leitura e a checagem documental. Itens
 `optional` do `doctor` não bloqueiam. `--root` pode vir antes ou depois do subcomando.
 
-No Codex ou no Claude, invoque **`$game-dev`** com o projeto e a mudança desejada:
+Invoque com o projeto e a mudança desejada: **`/game-dev`** no Claude Code, **`$game-dev`** no Codex.
 
 ```
-$game-dev crie um conto jogável em Canvas a partir do acervo existente
-$game-dev desenvolva o Game Brief e o GDD desta ideia, usando MDA
-$game-dev monte o plano de produção e diga em que marco estamos
-$game-dev o pulo ainda não tem peso; ajuste o feel e o áudio dessa ação
+/game-dev crie um conto jogável em Canvas a partir do acervo existente
+/game-dev desenvolva o Game Brief e o GDD desta ideia, usando MDA
+/game-dev monte o plano de produção e diga em que marco estamos
+/game-dev o pulo ainda não tem peso; ajuste o feel e o áudio dessa ação
 ```
 
-A fonte é [SKILL.md](SKILL.md). Copie-a para o atalho do host
-(`.agents/skills/game-dev/SKILL.md` ou `.claude/skills/game-dev/SKILL.md`), ou
-aponte um symlink para ela e nunca mais pense nisso; `doctor` avisa quando a cópia
-ficou para trás.
+A fonte é [SKILL.md](SKILL.md), que aponta para `commands/`, `references/` e
+`scripts/` deste repositório. Por isso, vincule a **pasta inteira** ao host, em
+`.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex):
+
+```sh
+mkdir -p /caminho/do/laboratorio/.claude/skills
+ln -s /caminho/do/alanstudio-framework /caminho/do/laboratorio/.claude/skills/game-dev
+```
+
+Uma cópia só do `SKILL.md` deixa os links quebrados e envelhece; `doctor` avisa
+quando ela ficou para trás e propõe o vínculo quando a skill não está instalada.
 
 ## Comandos da skill
 
@@ -224,8 +230,8 @@ com duas ou três recomendações e depois mostrar o menu completo
 separado ([trabalho novo](references/new-work.md)). Os contratos minuciosos do
 harness continuam no [manual operacional](references/operations.md).
 
-São vinte e três sub-comandos em seis categorias, cada um com uma referência
-própria em [`commands/`](commands/README.md). `$game-dev critique <jogo>` carrega
+São vinte e quatro sub-comandos em seis categorias, cada um com uma referência
+própria em [`commands/`](commands/README.md). `/game-dev critique <jogo>` carrega
 `commands/critique.md` e segue seu fluxo; texto livre cai no comando mais próximo
 pela situação. Binding ou contexto divergente é reportado, nunca reparado como
 efeito colateral.
@@ -250,8 +256,8 @@ python3 scripts/game.py unpin critique --root /caminho/do/laboratorio
 ```
 
 `commands` imprime o catálogo em JSON, com o caminho de cada referência e se ela
-existe. `pin` cria um atalho próprio do host (`/critique` passa a invocar
-`$game-dev critique`) em cada diretório de skills onde a `game-dev` já está
+existe. `pin` cria um atalho próprio do host (`/critique` passa a levar
+ao `critique` da `game-dev`) em cada diretório de skills onde a `game-dev` já está
 instalada; o arquivo leva um marcador, e uma skill sua com o mesmo nome nunca é
 sobrescrita. `unpin` remove só o que tem o marcador. `doctor` ganhou a checagem
 `commands`: catálogo, arquivo de referência e linha na tabela do `SKILL.md`
@@ -264,7 +270,7 @@ selecionadas por `--focus`; o comando acrescenta o fluxo.
 
 ### Otimizar carregamento e banda
 
-Use `$game-dev loading <projeto>` ou peça “otimize o carregamento deste jogo sem
+Use `/game-dev loading <projeto>` ou peça “otimize o carregamento deste jogo sem
 perder qualidade”. A função conduz medição por marco, rastreio de pedidos,
 preparação inicial, conteúdo/áudio por demanda, transporte, cache e contraprovas.
 Adapta o consumidor da engine; não impõe um codec ou limite universal. Método em
@@ -312,7 +318,7 @@ anatomias que o jogo cita, quando `framework/config.json` as declara; ver
 [ligação](references/workspace-binding.md#referências-do-laboratório)),
 menções locais de pause/reset/seed, `foundation` (nove áreas documentais),
 `production_bar` (as dimensões de acabamento pertinentes ao foco), `finish` (perfil
-do checklist de piso) e o acervo `shared/sfx` da raiz informada. Não executa o jogo. Se o mapa recusa que o catálogo ouça o starter, o `context` nomeia a escuta que o mapa já recusa. Acervo no disco não é mix ouvida. Sem chave `ouve`. Se a guia recusa preencher o checklist, o `context` nomeia o checklist que a guia já recusa preencher. Guia no disco não é observação. Sem chave `checklist`.
+do checklist de piso) e o acervo `shared/sfx` da raiz informada. Não executa o jogo.
 `mentioned` não é `verified`. `candidate_found` não prova suficiência, atualidade
 nem aprovação.
 
@@ -341,7 +347,7 @@ Plataformas (18): `web`, `unity`, `godot`, `unreal`, `defold`, `gamemaker`, `con
 `deckbuilder`, `strategy`, `tower-defense`, `puzzle`, `simulation`, `survival-crafting`,
 `rpg`, `roguelike`, `multiplayer-competitive`, `idle`, `casual`. Cada pacote traz comandos
 reais de execução/teste, ciclo de vida, pipeline, ferramentas de medição e riscos do
-gênero — como convenções a confirmar no projeto, não como capacidade certificada. Se o pacote recusa que teste unitário prove o navegador, o `context` nomeia o navegador que o pacote já recusa provar. Pacote no disco não é comportamento no aparelho. Sem chave `navegador`. Se o índice recusa que o pacote certifique capacidade, o `context` nomeia a capacidade que o índice já recusa. Pacote no disco não é comportamento. Sem chave `capacidade`. Se o mapa recusa que o pacote seja extração, o `context` nomeia a extração que o mapa já recusa. Convenção no disco não é repositório executado. Sem chave `extração`. Se o mapa recusa que a menção seja mecânica obrigatória, o `genre_mentions[n]` nomeia a mecânica que o mapa já recusa. Campo no disco não é regra do jogo. Sem chave `mecânica`. Se a receita recusa que o nome seja API, o `context` nomeia a API que a receita já recusa. Vocabulário no disco não é runtime. Sem chave `api`. Se a barra recusa que o determinismo seja capacidade, o `capabilities` desconhecido nomeia o determinismo que a barra já recusa. Lista no disco não é ciclo demonstrado. Sem chave `determinismo`.
+gênero — como convenções a confirmar no projeto, não como capacidade certificada.
 Um campo `Gênero:` em documento do projeto aparece em `packs.genre.suggested`; só
 `--genre` carrega o pacote. `context.packs` explica cada seleção.
 
@@ -373,7 +379,7 @@ uma tabela com uma linha por dimensão: degrau atual, degrau seguinte e o crité
 que falta. É o formato que o [README do
 starter](assets/starters/canvas-arcade/README.md) já usa. O comando devolve o
 piso, quais dimensões estão nele e o degrau percebido — este último **só** quando
-as dez tiverem linha, porque dimensão não declarada não é dimensão alta. Se a prosa declara o mínimo, o `bar` nomeia o mínimo que a barra já declara. Degrau no disco não é acabamento observado. Sem chave `mínimo`. Se a barra recusa que o degrau seja prazo, o `bar` nomeia os prazos que a barra já recusa. Linha no disco não é calendário. Sem chave `prazos`. Se a barra recusa que o nome seja uma das dez, o `bar` nomeia a dimensão que a barra já recusa. Linha no disco não é acabamento. Sem chave `dimensão`. Se a barra recusa que duas linhas discordantes se resolvam por precedência, o `conflicts[n]` do `bar` nomeia a precedência que a barra já recusa. Linha no disco não é acabamento. Sem chave `precedência`.
+as dez tiverem linha, porque dimensão não declarada não é dimensão alta.
 
 Ele confere a forma da declaração, não o jogo, e relata em `problems` o que
 encontra com arquivo, linha e motivo: dimensão fora das dez (o caso típico é erro
@@ -404,8 +410,7 @@ Um gate tem nome do que você está pedindo, não da etapa que acabou: `design`,
 
 O projeto declara uma linha por critério, em `README.md` ou num `qa.md`,
 `devlog.md`, `release.md` ou `prd.md` em qualquer subpasta de documentação
-(`sources` na saída diz o que foi lido).
-Se a tabela declara o gate, o `gate` nomeia o gate que a tabela já declara. Linha no disco não é passagem concedida. Sem chave `gate`. Se o roteiro recusa que o silêncio seja aprovação, o `gate` nomeia o silêncio que o roteiro já recusa. Linha vazia no disco não é passagem. Sem chave `silêncio`. Se o roteiro recusa que must_meet seja dispensável, o `gate` nomeia a dispensa que o roteiro já recusa. Linha no disco não é passagem. Sem chave `dispensa`. Se o roteiro recusa que fora de escopo seja dispensa, o `gate` nomeia o escopo que o roteiro já recusa. Linha no disco não é passagem. Sem chave `escopo`:
+(`sources` na saída diz o que foi lido):
 
 ```markdown
 | Gate | Critério | Estado | Evidência |
@@ -470,7 +475,7 @@ python3 scripts/game.py origins /caminho/do/laboratorio/meu-jogo --declare textu
 Lista arquivos de mídia embarcados (som, imagem, fonte, vídeo, modelo) e cruza
 com recibos: `sources.json`, `licenses.json`, `CREDITS` e sidecar
 `.credits.txt`. JSON sem origem, autor e licença não declara. Sidecar sem
-os três rótulos também não. Se o sidecar declara `Consumidor:`, o `origins` nomeia o consumidor que o sidecar já declara. Consumidor no disco não é licença válida. Sem chave `consumer`. Se o roteiro recusa que o sidecar sem rótulos declare, o `origins` nomeia os rótulos que o roteiro já recusa. Recibo no disco não é licença. Sem chave `rótulos`.
+os três rótulos também não.
 Nomeia a mídia que o recibo lista e o disco
 perdeu. Nomear não devolve o arquivo. Entra em
 `textures/`, `fonts/`, `models/` e `videos/` — pastas
@@ -508,7 +513,7 @@ python3 scripts/game.py craft /caminho/do/laboratorio/meu-jogo --gate scale
 ```
 
 **Nenhum checklist cita dígito.** Um limiar aqui seria o harness afirmando, para
-este jogo, o que ninguém verificou. Se a tabela declara saída de escopo, o `craft` nomeia a saída de escopo que a tabela já declara. Linha no disco não é ofício observado. Sem chave `out_of_scope`. Se a pesquisa recusa ser escada de acabamento, o `craft` nomeia a escada que a pesquisa já recusa. Pesquisa no disco não é ofício observado. Sem chave `escada`. Se a pesquisa recusa que o número sem definição seja critério, o `craft` nomeia a definição que a pesquisa já recusa. Pesquisa no disco não é ofício observado. Sem chave `definição`. `observed` e `granted` são sempre `false`.
+este jogo, o que ninguém verificou. `observed` e `granted` são sempre `false`.
 `next` só levanta um checklist do gate que o projeto **declarou** — o mesmo
 silêncio dos gates: quem não pediu a permissão não recebe a lista.
 
@@ -562,7 +567,7 @@ sem esperar um segundo pedido**. Restrição explícita na conversa continua val
 Exceção: ciclo fresco que já abre (`audit.deferred`) — o `next` pede jogar
 primeiro; o `context` não manda preencher template. `--event direction-approved`
 e `--stage audit` continuam pedindo a base. O scanner não executa a auditoria
-(`audit.executed: false`). Se o README aponta o serve, o `scan` nomeia o serve que o README já aponta. Página no disco não é partida jogada. Sem chave `serve`. Se o sistema recusa que o scanner certifique tokens, o `scan` nomeia os tokens que o sistema já recusa. Documento no disco não é aprovação artística. Sem chave `tokens`. Se o roteiro recusa que o recibo presente seja licença válida, o `scan` nomeia a licença que o roteiro já recusa. Área no disco não é concessão. Sem chave `licença`. Se o roteiro recusa prescrever quantas pessoas, o `scan` nomeia as pessoas que o roteiro já recusa. Área no disco não é censo. Sem chave `pessoas`. Se o roteiro recusa que reconstruir documentos comprove intenções, o `scan` nomeia as intenções que o roteiro já recusa. Candidato no disco não é autoria. Sem chave `intenções`. Se o roteiro pede documentar sem consentimento, o `context` nomeia o audit que o roteiro já pede. Roteiro no disco não é base escrita. Sem chave `audit`. Se o roteiro recusa que a checagem seja daemon, o `audit` nomeia o daemon que o roteiro já recusa. Roteiro no disco não é interceptação. Sem chave `daemon`. Se o roteiro recusa que o local não percorrido seja inexistente, o `scan` nomeia a inexistência que o roteiro já recusa. Contagem no disco não é inventário. Sem chave `inexistente`. Se o mapa recusa que a cobertura desigual seja acidente, o `issues[n]` da coverage nomeia o acidente que o mapa já recusa. Recorte no disco não é falha. Sem chave `acidente`. Se a guia recusa que preencher linhas certifique o jogo, o `non_current_documents[n]` nomeia as linhas que a guia já recusa. Documento no disco não é o jogo. Sem chave `linhas`. Se o processo recusa que a etapa certifique o progresso, o `context` nomeia o progresso que o processo já recusa. Contexto no disco não é degrau. Sem chave `progresso`.
+(`audit.executed: false`).
 
 Eventos de conversa, interpretados pelo agente — o comando não concede aprovação:
 
@@ -573,7 +578,7 @@ python3 scripts/game.py context /caminho/do/jogo --focus mechanics --event resum
 
 `direction-approved` sincroniza a base mínima no mesmo turno. `resume` localiza
 fontes de continuidade; o agente resolve o próximo passo. O harness deixa
-`next_step: null` e `executed: false`. Se o processo nega que documento pronto seja PoC, o `context` nomeia a PoC que o processo já nega. Fonte no disco não é jogo implementado. Sem chave `process`. Se o processo recusa que sources_found comprove a fila, o `sources[n]` do continuity nomeia a fila que o processo já recusa. Fonte no disco não é backlog. Sem chave `fila`.
+`next_step: null` e `executed: false`.
 
 Fonte encontrada não é tarefa validada — e fonte em rascunho não é nem passo. Num
 projeto recém-criado, as fontes que `scan` lista são os campos de template
@@ -601,7 +606,7 @@ release. Quatro complementos: `art-bible`, `devlog`, `audit`, `aaa` (checklist d
 o `context` expõe `finish` — núcleo / produto / promessa / mercado; slice, QA, create,
 feel e audio carregam a guia; `template aaa` não certifica). Três de consolidação e
 produção: `game-design` (documento único), `production-plan`, `milestone`.
-O complemento `agents` gera a memória persistente em `AGENTS.md` a partir do disco: o comando que abre, o `note`, o `playtest` e o que ainda não foi plantado. Sem rascunhos do ciclo, não lista GDD. O `playtest` só lê. Sem os quatro não é achado. Nomear o leitor não observa. O `start` já escreve o mesmo arquivo; `template agents` e o `next` em `agent_context.not_located` não voltam ao molde que fingia brief. Se a memória recusa o adjetivo, o `scan` nomeia o AAA que a memória já recusa. Memória no disco não é acabamento. Sem chave `agents`.
+O complemento `agents` gera a memória persistente em `AGENTS.md` a partir do disco: o comando que abre, o `note`, o `playtest` e o que ainda não foi plantado. Sem rascunhos do ciclo, não lista GDD. O `playtest` só lê. Sem os quatro não é achado. Nomear o leitor não observa. O `start` já escreve o mesmo arquivo; `template agents` e o `next` em `agent_context.not_located` não voltam ao molde que fingia brief.
 
 ```sh
 python3 scripts/game.py context /caminho/do/jogo --focus content --stage gdd --root /caminho/do/laboratorio
@@ -614,11 +619,11 @@ python3 scripts/game.py context /caminho/do/jogo --stage aaa --root /caminho/do/
 Sem `--output`, `template` só imprime. Com ele, cria um rascunho novo e recusa
 sobrescrita, inclusive de symlinks. Gerar `template audit` não executa auditoria. Gerar
 `template aaa` não certifica acabamento nem publisher. Gerar `template release` não
-concede autorização de publicação. Se o molde recusa publicar, o `template` nomeia a publicação que o molde já recusa. Molde no disco não é autorização. Sem chave `publicar`.
+concede autorização de publicação.
 
 **REUSE → ADAPT → CREATE.** CREATE só entra com lacuna explícita.
 O [contrato JSON](assets/work.example.json) formaliza uma decisão nova;
-`check-plan` valida a forma, não o mérito. Se o processo recusa garantir o mérito, o `check-plan` nomeia o mérito que o processo já recusa. Forma no disco não é adequação. Sem chave `mérito`. Se a guia recusa que a checagem seja validador semântico, o `metadata_issues[n]` nomeia o semântico que a guia já recusa. Parse no disco não é o jogo. Sem chave `semântico`. O arquivo de exemplo é um formulário em
+`check-plan` valida a forma, não o mérito. O arquivo de exemplo é um formulário em
 branco, de propósito: rodá-lo no validador devolve os oito campos que faltam, que
 é a lista do que preencher.
 
@@ -633,7 +638,7 @@ Quatorze receitas: [criar](recipes/create.md), [mecânicas](recipes/mechanics.md
 [performance](recipes/performance.md), [acessibilidade](recipes/accessibility.md),
 [persistência](recipes/persistence.md), [release](recipes/release.md) e
 [produção](recipes/production.md). `--focus architecture` ou `--stage tdd` carrega a
-receita de arquitetura. Se a receita recusa que o harness infira dependências, o `scan` nomeia as dependências que a receita já recusa. Receita no disco não é decisão. Sem chave `dependências`. `--focus feel` e `--focus audio` carregam acabamento do verbo;
+receita de arquitetura. `--focus feel` e `--focus audio` carregam acabamento do verbo;
 `--focus production`, `--stage production-plan` ou `--stage milestone` carregam a de
 produção. A skill aplica quando a mudança pede; o CLI só seleciona referências.
 
@@ -662,7 +667,7 @@ Exemplo: [da trilha ao capítulo acabado](examples/era-uma-vez-production.md).
 O starter declara os papéis do verbo, o orbe perdido, o fecho, a prática, a guarda e a cama (`const SOUNDS`) e já traz
 design original em `public/sfx/<papel>.wav`. A cama entra em loop no
 barramento de música; no `over` ela solta com fade. `roles` lê a declaração — inclusive o `duckMs` que a tabela já lista — e cruza com
-arquivos em `public/sfx` (e equivalentes). Sem duck a chave some. Nomear não é mix ouvida. Se o `tools/mix.*` soma as vozes, o `roles` nomeia a soma. Soma no disco não é mix ouvida. Sem chave `mix`. Se o `tools/design-sfx.*` desloca a voz, o `roles` nomeia a voz que o sfx já desloca. Arquivo no disco não é mix ouvida. Sem chave `sfx`. Se o `tools/wav.*` lê o PCM, o `roles` nomeia o PCM que o wav já lê. Bytes no disco não são mix ouvida. Sem chave `wav`. Se a receita recusa que áudio AAA seja quantidade de arquivos, o `roles` nomeia a quantidade que a receita já recusa. Lista no disco não é mix. Sem chave `quantidade`. Papel vazio continua lacuna:
+arquivos em `public/sfx` (e equivalentes). Sem duck a chave some. Nomear não é mix ouvida. Papel vazio continua lacuna:
 
 ```sh
 python3 scripts/game.py roles /caminho/do/laboratorio/meu-jogo
@@ -671,7 +676,7 @@ python3 scripts/game.py roles /caminho/do/laboratorio/meu-jogo --fill --apply --
 ```
 
 `heard` e `approved` são sempre `false`: arquivo presente não é mixagem ouvida.
-`next` propõe `audio.roles` quando um papel está vazio. Se o processo recusa o reuso automático, o `roles --fill` nomeia o reuso que o processo já recusa. Arquivo no disco não é licença. Sem chave `reuso`. `roles --fill` sugere
+`next` propõe `audio.roles` quando um papel está vazio. `roles --fill` sugere
 um id do acervo ou a ficha do stem do starter; `--apply` copia o id do
 acervo ou o stem do starter para `public/sfx/<papel>` com recibo —
 e recoloca o WAV se o recibo já está e origem e licença casam.
@@ -690,14 +695,14 @@ python3 scripts/game.py sfx copy ID --to /caminho/do/jogo/public/sfx --root /cam
 ```
 
 Sem esse acervo, `sfx search` não inventa id: o catálogo vem vazio e a
-busca nomeia o stem do starter que casa com o termo. Se o `tools/design-sfx.*` desloca a voz, o `sfx search` nomeia o deslocamento que o sfx já oferece. Arquivo no disco não é mix ouvida. Sem chave `sfx`. `sfx info`
+busca nomeia o stem do starter que casa com o termo. `sfx info`
 lê a chave e nomeia o stem que o recibo lista e o disco perdeu.
 `sfx copy` e `sfx export` levam bytes e créditos
-desse stem. Se o sidecar declara licença, o `sfx copy` nomeia os créditos que o copy já leva. Créditos no disco não são mix ouvida. Sem chave `sidecar`. `sfx export` nomeia o stem que o recibo lista
+desse stem. `sfx export` nomeia o stem que o recibo lista
 e o disco perdeu — exportar não inventa bytes.
 `sfx verify` nomeia os stems sem cruzar o que não
-existe e nomeia o stem que o recibo lista e o disco perdeu. Se o check cruza a integridade, o `sfx verify` nomeia a integridade que o check já cruza. Hash no disco não é mix ouvida. Sem chave `sha256`.
-`sfx summary` lista todos. Se o `tools/peak.*` relata o pico do arquivo, o `sfx summary` nomeia o pico que o peak já relata. Relato no disco não é mix ouvida. Sem chave `peak`. `sfx serve` recusa — não
+existe e nomeia o stem que o recibo lista e o disco perdeu.
+`sfx summary` lista todos. `sfx serve` recusa — não
 há o que ouvir no acervo.
 Com sons, `sfx serve` abre a página de escuta; se `shared/sfx/ui`
 faltar, o harness gera a lista. Tocar nessa página não é mix
@@ -711,14 +716,13 @@ python3 scripts/game.py sfx info passo-madeira-01 --root /caminho/do/laboratorio
 python3 scripts/game.py sfx export passo-madeira-01 --to /caminho/do/jogo/public/audio --root /caminho/do/laboratorio
 ```
 
-Se a receita recusa improvisar licença, o `sfx import` nomeia a improvisação que a receita já recusa. Importar no disco não é licença. Sem chave `improvisar`.
 `sfx import` exige ffmpeg e um JSON com id, título, categoria, estilo,
 tags, processamento e fontes (licença CC0 ou CC-BY). `sfx seed` lê
 `shared/sfx/selection.json` com `local_path` já no disco. Sem seleção,
 o seed recusa. `sfx summary` (também sem subcomando) lê o acervo, os atalhos
 e os stems do starter em `public/sfx` — arquivo no disco não é mix ouvido.
 `sfx verify` cruza bytes e fichas do acervo; sem acervo nomeia os
-stems do starter e não cruza. Se o check cruza a integridade, o `sfx verify` nomeia a integridade que o check já cruza. Hash no disco não é mix ouvida. Sem chave `sha256`. Nomeia o stem que o recibo lista e
+stems do starter e não cruza. Nomeia o stem que o recibo lista e
 o disco perdeu. Nomeia o som que o catálogo lista e o disco
 perdeu — não despeja errno. Não ouve. `sfx info` lê a ficha
 do acervo ou a chave do stem do starter. O recibo que lista um
@@ -726,7 +730,7 @@ stem e o disco perdeu não é id desconhecido. Se o inspect já mediu
 o pico, o `sfx info` nomeia o pico que o inspect já mede. Pico no
 recibo não é mix ouvida. Arquivo no disco não é
 mix ouvido. `sfx export` de um id do acervo copia
-bytes, `manifest.json` e `CREDITS.txt` para uma pasta fora do acervo. Se o export recusa processamento, o `sfx export` nomeia o processamento que o export já recusa. Bytes no disco não são mix ouvida. Sem chave `processamento`.
+bytes, `manifest.json` e `CREDITS.txt` para uma pasta fora do acervo.
 De uma chave do starter, copia o WAV, o `.credits.txt` e anexa
 `sources.json`. O recibo que lista um stem e o disco perdeu
 não é id desconhecido; exportar não inventa bytes.
@@ -741,17 +745,7 @@ repositório **não inclui** o acervo `shared/sfx` do laboratório.
 
 O starter nomeia perdão, graça, hitstop, buffer de guardar, punch de
 câmera, rumble e o peso do passo no `CONFIG`. As janelas da chuva (prática, folga, fecho) moram
-na mesa. O coil do dash marca o rumo no corpo. Se o laço declara
-`attractMove`, o `feel` nomeia o corpo que a porta já desloca.
-Pose no disco não é peso percebido. Sem chave `attract`.
-Se o laço declara `lookAhead`, o `feel` nomeia a inclinação que o lookAhead já marca.
-Lean no disco não é peso percebido. Sem chave `lookAhead`.
-Se o `tools/probe.*` exercita as janelas de perdão, o `feel` nomeia o perdão que o probe já exercita.
-Conta no disco não é peso percebido. Sem chave `probe`.
-Se o laço senta a guarda, o `feel` nomeia o sit que a guarda já senta. Pose no disco não é peso percebido. Sem chave `bank`.
-Se o laço emite o término, o `feel` nomeia o land que o dash já emite. Pose no disco não é peso percebido. Sem chave `land`.
-Se a receita recusa que o autor sugerido seja quem jogou, o `feel` nomeia o autor que a receita já recusa. Recibo no disco não é sessão. Sem chave `autor`.
-Se a receita recusa que o valor seja constante universal, o `feel` nomeia o universal que a receita já recusa. Número no disco não é lei. Sem chave `universais`.
+na mesa. O coil do dash marca o rumo no corpo.
 Constante nomeada não é peso percebido. `feel` lê as
 constantes — inclusive o pulso e o passo — essas janelas e o rumo, procura um `record.json` de observação no projeto e nomeia
 `then.play` e `then.note` sem executar. Com last-run, nomeia `then.seed`
@@ -794,23 +788,13 @@ python3 scripts/game.py budget /caminho/do/laboratorio/meu-jogo
 
 `access` procura highContrast, reducedMotion, captions, remapeamento
 (a página do starter lista as seis ações do teclado; toque e controle não entram),
-uiScale, preset de uma mão (o ciclo nomeia IJKL + P/O quando o starter declara `hand`), assistência, velocidade da partida, tinta estável, região viva e pulso no aparelho. Na porta e no fim o canvas nomeia a lacuna do som que o painel já mostra. Se a casca declara `:focus-visible`, o `access` nomeia o foco que a receita já pede. Outline no disco não é sessão com o teclado. Sem chave `focus`. Se o `tools/contrast.*` amostra o stub, o `access` nomeia o contraste. Stub no disco não é sessão com o modo ativo. Sem chave `contrast`. Se o live anuncia o perigo à frente, o `access` nomeia o perigo que o live já anuncia. Texto no DOM não é sessão. Sem chave `threat`. Se o disco declara `paintCommands`, o `access` nomeia as teclas que a tabela já lista. Tabela no disco não é sessão. Sem chave `commands`. Se a porta lê a legenda que o mixer ainda guarda, o `access` nomeia a legenda que a porta já lê. Texto no disco não é sessão. Sem chave `caption`. Se a pesquisa recusa que acessibilidade seja gate de certificação, o `access` nomeia a certificação que a pesquisa já recusa. Opção no disco não é certificação. Sem chave `certificação`. `verified` é sempre `false`. Trocar no stub não é sessão observada. `save` procura
+uiScale, preset de uma mão (o ciclo nomeia IJKL + P/O quando o starter declara `hand`), assistência, velocidade da partida, tinta estável, região viva e pulso no aparelho. Na porta e no fim o canvas nomeia a lacuna do som que o painel já mostra. `verified` é sempre `false`. Trocar no stub não é sessão observada. `save` procura
 armazenamento, PROGRESS_SCHEMA/migrate e se o disco nomeia sessão volátil
 (`persistLine`, `title_volatile`, `title_unsaved`) ou preferências
-ilegíveis (`settings_recovered`, `settings.broken`); relata `warned`. Se o
-canvas pinta `settingsLine`, o `save` nomeia a recuperação. A pausa não.
-Texto no disco não é aba fechada. Sem chave `recovery`. Se o disco
-escuta `beforeunload`, o `save` nomeia o fechamento que o disco já grava.
-Gancho no disco não é aba fechada. Sem chave `beforeunload`. Se o disco verifica a gravação, o `save` nomeia a gravação que o storage já verifica. Escrita no disco não é aba fechada. Sem chave `storage`. Nomear
+ilegíveis (`settings_recovered`, `settings.broken`); relata `warned`. Nomear
 não é aba fechada. `trusted` é sempre `false`.
 `budget` procura script `budget`/`bench`, `tools/budget.*` ou
-`record --kind budget`. Se o tool declara `title.attract`, o
-`budget` nomeia a porta que a receita já cronometra. Stub no
-disco não é dispositivo. Sem chave `door`. Se o `tools/size.*`
-declara sem teto, o `budget` nomeia os bytes que o size já relata.
-Bytes no disco não são o quadro medido. Sem chave `size`. Se o
-`tools/budget.*` relata o pior percentil, o `budget` nomeia o percentil que a receita já pede.
-Relato no disco não é dispositivo. Sem chave `percentile`.
+`record --kind budget`.
 `measured` é sempre `false`. O starter declara
 os três; um canvas sem opção de alcance recebe `access.missing` antes da
 barra.
@@ -828,36 +812,14 @@ python3 scripts/game.py ship /caminho/do/laboratorio/meu-jogo
 
 `art` procura `const PALETTES`, tokens.json, `data/palettes.json`, `docs/art-bible.md` vigente
 e mesas de chuva (`intervalTicks` e `fallSpeed` em `data/`, `tables/` ou `content/`).
-Se o `tools/new-look.*` nasce o look, o `art` nomeia o look que o disco já nasce.
-Ferramenta no disco não é comparação em movimento. Sem chave `look`.
-Se o look recusa contraste, o `art` nomeia o contraste que o look já recusa. Alcance no disco não é comparação em movimento. Sem chave `contrast`.
-Se o canvas declara `drawTelegraph`, o `art` nomeia o trilho que o telegraph já marca.
-Marca no disco não é comparação em movimento. Sem chave `telegraph`.
-Se o canvas declara `drawVignette`, o `art` nomeia a vinheta que o recorte já marca.
-Recorte no disco não é comparação em movimento. Sem chave `vignette`.
-Se o sistema recusa que a paleta compartilhada seja o contrato, o `art` nomeia a paleta que o sistema já recusa. Lista no disco não é contrato. Sem chave `paleta`.
-Se a receita recusa que a mesa seja volume, o `art` nomeia o volume que a receita já recusa. Lista no disco não é comparação. Sem chave `volume`.
 `consistent` é sempre `false`. Mesa no disco não é volume. Rascunho do `init` não conta. `content`
 procura dado em `data/`, `levels/` (e equivalentes) ou `.ldtk`/`.tmx`/`.ink`.
 `palettes.json` e `tokens.json` não contam — o `art` lê esses manifestos.
-Se o disco declara `listMoods`, o `content` nomeia o par. Nome no
-disco não é volume. Sem chave `moods`.
-Se o `tools/new-table.*` nasce a mesa, o `content` nomeia a mesa que o disco já nasce.
-Ferramenta no disco não é volume. Sem chave `table`.
-Se o disco declara `migrateTable`, o `content` nomeia a migração que as mesas já compartilham.
-Arquivo no disco não é volume. Sem chave `migrate`.
 `enough` é sempre `false`. `ship` procura script `build`/`export`/`package`/
 `release`, `docs/release.md` vigente ou CI. Se `dist/VERSION.json`
 existe, relata nome e versão. Se `dist/` de um jogo web existe, relata
 se a árvore jogável está completa e se o HEAD do artefato é o HEAD
-atual. Nomeia a árvore que perdeu o `src/` que o projeto já tem. Se o
-`tools/size.*` declara sem teto, o `ship` nomeia o tamanho. Bytes no
-disco não são outra máquina. Sem chave `size`. Se o `tools/serve.*`
-nomeia a árvore exportada, o `ship` nomeia o banner que o serve já imprime.
-Banner no disco não é outra máquina. Sem chave `serve`. Se o
-`tools/export.*` declara o empacote, o `ship` nomeia o passo que o export já declara.
-Empacotar no disco não é outra máquina. Sem chave `export`. Se o
-`tools/export.*` recusa `file://`, o `ship` nomeia o file:// que o export já recusa. Recusar no disco não é outra máquina. Sem chave `file`. Se a receita recusa que a identidade seja outra máquina, o `tree` do ship nomeia a identidade que a receita já recusa. Árvore no disco não é entrega. Sem chave `identidade`. Se a receita recusa que o teste no editor demonstre o jogo exportado, o `artifact` do ship nomeia o editor que a receita já recusa. Manifesto no disco não é o jogo exportado. Sem chave `editor`. Nomear
+atual. Nomeia a árvore que perdeu o `src/` que o projeto já tem. Nomear
 não devolve o jogo. `shipped` e `elsewhere` são sempre `false`. Árvore
 incompleta recebe `ship.incomplete`; artefato de outro commit recebe
 `ship.stale`.
@@ -891,7 +853,7 @@ relógio nomeado e ≠ 1 `&speed=<relógio>`), onde a tabela de
 comandos some; depois do fim a página do maker aponta o convite
 desta partida se a seed ficou no recibo — copiar o endereço não
 grava — e, no convite, mostra seed, pontos, eixos, a curva que o last-run já traçou e se o candidato foi simulado (`nearest-orb` vira `simulada`; `played` some; a faixa não leva a conta nem o relógio) e oferece
-os quatro nomes para copiar ou gravar. Se o serve prende o bind, o convite nomeia o bind que o serve já prende. Bind no disco não é alguém de fora. Sem chave `HOST`.
+os quatro nomes para copiar ou gravar.
 Simulada não é alguém de fora. Depois do fim a página
 rola até o painel. Rolar não é alguém de fora. Número na faixa não
 preenche os quatro. O achado copiado e gravado leva a faixa
@@ -929,10 +891,7 @@ o hold; se o candidato nomeou a chuva ou o look, junta a mesa
 e a paleta. O convite usa os mesmos eixos. O `next` aponta
 `note --from-run`. A partida no serve grava esse arquivo;
 `npm run session` grava a simulação.
-Se o `tools/session.*` grava a simulação, o `playtest` nomeia a simulação.
-Traço no disco não é alguém de fora. Sem chave `session`.
-Se o `tools/serve.*` grava o recado, o `playtest` nomeia o recado que o serve já grava. Texto no disco não é alguém de fora. Sem chave `note`.
-Nenhum dos dois é sessão observada. Se a pesquisa recusa que cinco playtesters sejam critério, o `candidate_tally` nomeia o cinco que a pesquisa já recusa. Conta no disco não é sessão observada. Sem chave `cinco`. Se a receita recusa que o aperto seja curva observada, o `candidate_curve` nomeia o aperto que a receita já recusa. Número no disco não é sessão. Sem chave `aperto`. Se o candidato
+Nenhum dos dois é sessão observada. Se o candidato
 tiver curva, o `note` a anexa. Número no disco não é causa. A tabela de
 ofício que *descreve* o formato não conta como
 achado. O harness não assiste à sessão e não conta jogadores.
@@ -973,7 +932,7 @@ O que ele acrescenta é uma alegação com autor, data, argv e log: `claimed` qu
 os comandos passaram, `unsupported` quando falharam. Em vez de sumir na prosa, a
 afirmação fica anexada a um recibo e pode ser contestada por quem ler. A declaração
 é de **quem executa**, nunca do repositório: nenhum arquivo do projeto seleciona
-capacidade, e `claimed` continua não sendo `verified`. Se o processo recusa que claimed seja verified, o `verify` nomeia a verificação que o processo já recusa. Alegação no disco não é cobertura. Sem chave `verified`.
+capacidade, e `claimed` continua não sendo `verified`.
 
 ## Registrar evidência declarada
 
@@ -990,7 +949,7 @@ Campos obrigatórios por tipo: `observation` → `scenario`, `role` (`human`/`ag
 `budget` → `metric`, `value` numérico, `unit`, `platform`, `tool`; `milestone` →
 `milestone`, `decision` (`declared`/`denied`/`deferred`), `declared_by`, `role`. Anexos
 entram por caminho e SHA-256. O recibo guarda o que foi declarado; não valida, não
-mede e não aprova. Se o roteiro recusa medir os critérios, o `record` nomeia a medição que o roteiro já recusa. Recibo no disco não é observação. Sem chave `mede`. Se o roteiro recusa que o screenshot isolado comprove animação, o `record` nomeia a animação que o roteiro já recusa. Anexo no disco não é controle. Sem chave `animação`. Se o roteiro recusa que o HEAD substitua o julgamento, o `version` nomeia o julgamento que o roteiro já recusa. Identidade no disco não é avaliação. Sem chave `julgamento`. `role=agent` é avaliação do agente, não aprovação do usuário.
+mede e não aprova. `role=agent` é avaliação do agente, não aprovação do usuário.
 
 ## Três camadas
 
@@ -1013,7 +972,7 @@ harness não reivindica tê-los produzido.
 
 A barra de acabamento descreve o que observar; ela não observa. Nenhum comando
 promove um jogo a um degrau, e cumprir todos os critérios não garante que o jogo
-interesse a alguém — acabamento é condição necessária, não suficiente. Se a barra recusa promover o degrau, o `context` nomeia a promoção que a barra já recusa. Guia no disco não é acabamento. Sem chave `promove`.
+interesse a alguém — acabamento é condição necessária, não suficiente.
 
 Os oito frameworks externos foram estudados em recortes; seus testes não foram
 executados. Os conceitos são adaptações desses estudos, não garantias universais.

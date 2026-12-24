@@ -12,9 +12,6 @@ pelo mesmo `migrateTable`. Formato antigo vira schema 1; schema futuro
 falha com o número; campo obrigatório falha com o nome da mesa.
 `npm run table -- <nome>` já nasce com schema. `--from spawn`, `--from dusk` ou `--from calm` copia a forma que o
 starter já consome (`?spawn=` / `settings.spawnProfile`).
-Se o `tools/new-table.*` nasce a mesa, o `content` nomeia a mesa que o disco já nasce.
-Ferramenta no disco não é volume. Sem chave `table`.
-Se o disco declara `migrateTable`, o `content` nomeia a migração que as mesas já compartilham. Arquivo no disco não é volume. Sem chave `migrate`.
 `--as denser|calmer|brief` desloca os knobs e deixa a chuva distinta.
 `brief` encurta prática e rampa; a folga da guarda permanece —
 encolher a abertura não come o verbo.
@@ -25,9 +22,7 @@ o fecho não muda a mistura. Aperto no disco não é curva observada.
 nome; `listMoods` inclui e `?mood=` aplica. `npm run session -- --spawn <nome>` traça essa chuva. Com tela, a
 porta também chove essa mesa — cadência, queda e risco, sem o RNG da
 partida. Trocar `?spawn=` / `?mood=` troca a mostra. Mesa no disco
-não é volume. O `art` nomeia essas mesas. Se o disco declara
-`listMoods`, o `content` nomeia o par. Nome no disco não é
-volume. Sem chave `moods`. Depois de um
+não é volume. O `art` nomeia essas mesas. Depois de um
 `note`, `start` e `next` apontam `pair --from`, `look --from` e `table --from`. `dusk` e `calm` são
 a segunda e a terceira chuva, não volume — `enough` é sempre
 falso. Alguém de fora ainda não produziu no piso.
@@ -40,7 +35,7 @@ ele, o starter já fala em `public/sfx` e a busca nomeia o stem que
 casa com o termo. Copie o arquivo e a
 proveniência. Mix, interrupção e silêncio seguem [áudio](audio.md), não apenas
 a cópia do arquivo. Registre origem e condições de uso; conteúdo baixado não
-recebe uma licença nova pelo simples reuso. Se o sidecar declara `Consumidor:`, o `origins` nomeia o consumidor que o sidecar já declara. Consumidor no disco não é licença válida. Sem chave `consumer`. Se o roteiro recusa que o sidecar sem rótulos declare, o `origins` nomeia os rótulos que o roteiro já recusa. Recibo no disco não é licença. Sem chave `rótulos`.
+recebe uma licença nova pelo simples reuso.
 
 Geração externa por serviços de IA distingue capacidades documentadas de
 integração comprovada. Não torna o fornecedor obrigatório.
@@ -142,7 +137,6 @@ conforme o contrato do consumidor e repetir a prova no projeto de destino.
 - Variação de material não substitui detalhe funcional de forma, e distribuir mais
   módulos não prova composição natural. Observe repetição, escala e leitura no jogo;
   uma mudança artística não deve ser anunciada como otimização técnica.
-
 
 ### Imagens geradas em camadas
 

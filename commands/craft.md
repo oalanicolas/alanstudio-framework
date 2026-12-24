@@ -41,7 +41,8 @@ Portões que não se comprimem: (1) direção resolvida com autorização para o
 (2) referência visual ou sonora aprovada quando a mudança é de direção —
 `--event direction-approved` e base
 sincronizada no mesmo turno ([roteiro](../references/project-audit.md#aprovação-de-direção-materializar-e-continuar));
-(3) apresentação da fatia com prova. Uma confirmação não autoriza publicar nem delegar.
+(3) apresentação da fatia com prova. Uma confirmação não autoriza publicar nem acionar
+outras pessoas.
 
 ## Executar
 
@@ -92,7 +93,7 @@ sincronizada no mesmo turno ([roteiro](../references/project-audit.md#aprovaçã
 - Acrescentar runtime comum, hierarquia de agentes, ECS ou IA por quadro para
   absorver um contrato.
 - Chamar o recorte de AAA ou "quase AAA" sem `finish` observado.
-- Publicar, delegar ou contatar pessoas por conta de uma confirmação de avanço.
+- Publicar, contatar pessoas ou passar trabalho a elas por conta de uma confirmação de avanço.
 
 ## Entregar
 

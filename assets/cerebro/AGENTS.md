@@ -50,7 +50,8 @@ e A–D: [[Rotular cada afirmação pela origem]]. Features visíveis não são 
   quando couber; `parte_de` nas partes. Nó de jogo de fora recriado por uma pasta de código:
   `replicas: [<pasta>]` (ver [[Processo]]).
 - Nome do arquivo = o que a nota é, único, igual ao `# título`.
-- Influência: aresta no nó (skills em `genealogia-jogos/.agents/skills/`).
+- Influência: aresta no nó. Skills em `genealogia-jogos/.agents/skills/`; o Claude Code as lê
+  pelos vínculos de `genealogia-jogos/.claude/skills/`. Edite só a primeira pasta.
 - Material privado: só conclusões.
 
 Ao terminar:

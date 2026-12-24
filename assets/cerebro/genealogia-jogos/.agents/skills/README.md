@@ -13,6 +13,10 @@ e `_sistema/`).
 | `build-moc` | Visão em `visoes/` quando cinco nós pedem uma porta. |
 | `review-vault` | Saúde do vault e do Graph sem alterar arquivo. |
 
+Codex lê esta pasta. Claude Code só descobre skills em `.claude/skills/`, então
+`genealogia-jogos/.claude/skills/` tem um vínculo por skill para cá: skill nova pede um
+vínculo novo, nunca uma segunda cópia.
+
 ## O que não virou skill (e por quê)
 
 A regra vale para qualquer skill que você queira acrescentar:

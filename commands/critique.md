@@ -34,6 +34,10 @@ antes de multiplicar conteúdo.
      `record` anteriores, `gate` e `bar` (forma das declarações), captura do pior
      quadro se houver ferramenta. B é evidência de defeito; nunca prova de acerto.
    Termine A antes de ler B; B ancora o julgamento.
+   Quem construiu o recorte tende a aprová-lo. Se o host tiver subagentes, entregue A a um
+   de contexto limpo, só com o recorte, o comando que o abre e os critérios, sem o histórico
+   da construção. Confira cada achado no jogo antes de aceitá-lo e pare em duas rodadas.
+   Sem subagente, declare que a revisão é própria.
 3. Cada achado é **achado, não impressão**: problema, evidência, hipótese, medição.
    O que não nomeia os quatro entra como impressão ou relato, preservado com autoria.
    O agente investiga e estrutura o que puder sustentar; não exige esses campos de

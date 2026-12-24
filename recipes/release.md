@@ -16,10 +16,8 @@ quatro é `incomplete`. HEAD do artefato diferente do checkout é
 `stale`. Identidade do artefato não é outra máquina. `elsewhere` é
 sempre falso. O serve anuncia a URL da rede se a
 máquina tiver outro endereço IPv4; um endereço alcançável não é outra
-máquina. Na árvore exportada o banner nomeia o artefato. Se o `tools/serve.*` nomeia a árvore exportada, o `ship` nomeia o banner que o serve já imprime. Banner no disco não é outra máquina. Sem chave `serve`. `npm run size`
-relata os bytes de `dist/` sem teto. Se o `tools/size.*` declara sem
-teto, o `ship` nomeia o tamanho. Bytes no disco não são outra
-máquina. Sem chave `size`. `shipped` é sempre falso.
+máquina. Na árvore exportada o banner nomeia o artefato. `npm run size`
+relata os bytes de `dist/` sem teto. `shipped` é sempre falso.
 
 Com tela, a primeira superfície do artefato também é a porta. O serve
 de desenvolvimento apontar `/?invite=1&seed=&spawn=` não é o `dist/`
@@ -90,8 +88,7 @@ Implementação concreta a adaptar: o starter `canvas-arcade` não tem dependên
 e serve por `tools/serve.mjs`. `npm run build` copia a árvore jogável para
 `dist/` (index, src, data, serve). Isso torna o clone limpo trivial de
 reproduzir e declara o passo de empacotar — não prova que outra máquina
-já executou o artefato. Se o `tools/export.*` declara o empacote, o `ship` nomeia o passo que o export já declara.
-Empacotar no disco não é outra máquina. Sem chave `export`. Se o `tools/export.*` recusa `file://`, o `ship` nomeia o file:// que o export já recusa. Recusar no disco não é outra máquina. Sem chave `file`. Se a receita recusa que a identidade seja outra máquina, o `tree` do ship nomeia a identidade que a receita já recusa. Árvore no disco não é entrega. Sem chave `identidade`. Se a receita recusa que o teste no editor demonstre o jogo exportado, o `artifact` do ship nomeia o editor que a receita já recusa. Manifesto no disco não é o jogo exportado. Sem chave `editor`. O harness lê o passo com `ship <projeto>`.
+já executou o artefato. O harness lê o passo com `ship <projeto>`.
 `shipped` é sempre falso. Sem o passo, `next` propõe `ship.unpacked`.
 Árvore incompleta é `ship.incomplete`; artefato de outro commit é
 `ship.stale`. Nomeia a árvore que perdeu o `src/` que o projeto já
@@ -105,7 +102,7 @@ tamanho e tempo de carga, e a lista de proveniência do que foi embarcado. `veri
 registra esses comandos com recibo; recibo verde não aprova a entrega nem
 substitui a autorização do usuário. Degraus:
 [barra de acabamento](../references/production-bar.md#release--confiança-operacional).
-Template da etapa: [release](../assets/templates/release.md). Se o molde recusa publicar, o `template` nomeia a publicação que o molde já recusa. Molde no disco não é autorização. Sem chave `publicar`.
+Template da etapa: [release](../assets/templates/release.md).
 
 ## A prova de validação também precisa de contrato
 

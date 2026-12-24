@@ -424,8 +424,9 @@ def print_plan(plan):
 # Preflight: o que vai entrar no commit (stage) ou no push (commits ainda não publicados).
 
 ABSOLUTE_PATH = re.compile(r"(?<![\w.~-])(/Users/(?![<${.…])[^/\s'\"`|()\[\]\\]+/|/home/(?![<${.…])[^/\s'\"`|()\[\]\\]+/"
-                           r"|[A-Za-z]:\\Users\\(?![<${.…]))")
-USER_IN_PATH = re.compile(r"(?:/Users/|/home/|[A-Za-z]:\\Users\\)([^/\\\s'\"`]+)")
+                           r"|/root/|[A-Za-z]:\\Users\\(?![<${.…]))")
+# /root é a home de contêiner e de sessão na nuvem: não tem pasta de usuário no meio.
+USER_IN_PATH = re.compile(r"(?:/Users/|/home/|[A-Za-z]:\\Users\\|(?<![\w.~-])/(?=root/))([^/\\\s'\"`]+)")
 
 
 def captured_paths(root):

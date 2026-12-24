@@ -1,6 +1,6 @@
 ---
 name: game-dev
-description: Criar, evoluir, avaliar, produzir e verificar jogos com IA, partindo do acervo existente, até o acabamento pretendido. Roteia por intenção (craft, shape, critique, polish, feel, audio, next…) sobre um harness thin que recorta contexto, lê declarações e registra evidência.
+description: Cria, evolui, avalia e verifica jogos em qualquer engine (web, Unity, Godot, Unreal, Roblox e outras), partindo do projeto existente até o acabamento pretendido. Use quando o pedido for criar ou prototipar um jogo; mudar mecânica, feel, áudio, arte, HUD, conteúdo, save, desempenho ou carregamento; revisar se um recorte está pronto ou "AAA"; preparar playtest, marco ou release; documentar um jogo; ou continuar um trabalho de jogo ("vamos avançar"). Comandos por intenção, como craft, shape, critique, polish, feel, audio e next.
 metadata:
   version: 0.10.4
 ---
@@ -15,13 +15,14 @@ O arquivo de entrada orienta; detalhes operacionais vivem nas referências.
 ## Preparação
 
 1. **Resolva o contexto uma vez.** Para um jogo identificável, execute
-   `python3 scripts/game.py context <projeto> --focus <foco>` a partir do diretório
-   desta skill e consuma o JSON inteiro. Num workspace ligado, use
+   `python3 scripts/game.py context <projeto> --focus <foco> --brief` a partir do
+   diretório desta skill. O resumo traz `decide` (auditoria, documentação, escala,
+   gênero), as instruções a ler e `read_next`; o JSON completo fica no arquivo de
+   `full`, para abrir por chave quando a decisão pedir. Num workspace ligado, use
    `python3 framework/scripts/game.py context ...`. Não repita na mesma sessão, salvo
    após mudança de base (`teach`, `document`, `direction-approved`) ou retomada.
    `<projeto>` aceita caminho, id do módulo, pasta final ou `aliases` do `workspace.json`;
-   nome desconhecido devolve `resolution.candidates`. Se o terminal truncar a saída, use
-   `--brief`: resumo de tela, JSON completo em `output/context/<pasta>.json`, lido por chave.
+   nome desconhecido devolve `resolution.candidates`.
 2. **Carregue a rota certa.** Com subcomando explícito, leia
    `commands/<comando>.md`. Com pedido em linguagem comum, escolha a referência
    pela intenção; a pessoa não precisa saber o comando. Para navegação ou dúvida

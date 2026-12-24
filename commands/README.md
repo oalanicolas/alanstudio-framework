@@ -1,7 +1,7 @@
 # Sub-comandos da skill
 
-A skill `game-dev` roteia por **intenção**: `$game-dev craft`, `$game-dev critique`,
-`$game-dev feel`. Cada comando tem uma referência aqui, carregada depois da
+A skill `game-dev` roteia por **intenção**: `/game-dev craft` no Claude Code,
+`$game-dev craft` no Codex. Cada comando tem uma referência aqui, carregada depois da
 [preparação](../SKILL.md) (contexto, rota e escala). Imediatamente antes de editar o
 jogo, carregue o [piso de execução](../references/craft-floor.md). A referência
 principal de aplicação é a skill `impeccable`: pedido natural usa o fluxo completo,
@@ -23,7 +23,7 @@ receita; aponta o canônico. Seções obrigatórias, nesta ordem (o teste confer
 1. Uma frase de abertura: o que o comando faz e quando usá-lo.
 2. `## Escala` — o que muda entre `jam`, `product` e `aa`. O piso do verbo nunca muda.
 3. `## Avaliar` — o que ler e rodar antes de decidir; as perguntas que param a
-   execução (`STOP` e pergunta estruturada) e as que se assumem com registro.
+   execução (com pergunta estruturada) e as que se assumem com registro.
 4. `## Executar` — passos, apontando receitas, templates e comandos do harness.
 5. `## Verificar` — a prova que encerra o comando e o que **não** conta como prova.
 6. `## Nunca` — recusas específicas do comando, além das do `craft-floor.md`.
