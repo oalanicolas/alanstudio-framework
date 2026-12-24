@@ -10422,6 +10422,20 @@ Assets desenhados neste projeto; autoria ainda não confirmada por auditoria.
                 self.assertEqual(run.returncode, 0, run.stderr)
                 self.assertEqual({check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["status"], "ok")
 
+    def test_the_skill_fix_never_writes_through_a_link_to_another_checkout(self):
+        old = self.root / "framework-antigo"
+        old.mkdir()
+        (old / "SKILL.md").write_text("versão antiga", encoding="utf-8")
+        folder = self.root / ".claude/skills/game-dev"
+        folder.parent.mkdir(parents=True)
+        folder.symlink_to(old, target_is_directory=True)
+        fix = {check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["fix"]
+        run = subprocess.run(["/bin/sh", "-c", fix], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual((old / "SKILL.md").read_text(encoding="utf-8"), "versão antiga")
+        self.assertEqual([path.name for path in old.iterdir()], ["SKILL.md"])
+        self.assertEqual(folder.resolve(), game.FRAMEWORK.resolve())
+
     def test_the_skill_fix_targets_the_host_that_exists(self):
         (self.root / ".claude").mkdir()
         fix = {check["name"]: check for check in game.doctor(self.root)["checks"]}["skill"]["fix"]

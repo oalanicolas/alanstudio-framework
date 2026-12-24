@@ -111,6 +111,15 @@ class LabIntegrationTest(unittest.TestCase):
         audit["required"] = False
         self.assertNotIn("audit_notice", game.brief_context(full, self.root, self.root / "full.json")["decide"])
 
+    def test_brief_context_lists_the_catalogs_of_the_focus(self):
+        catalog = self.root / "catalogos/feel.md"
+        full = game.context(self.project, "feel", root=self.root)
+        full["studies"] = [str(catalog)]
+        brief = game.brief_context(full, self.root, self.root / "full.json")
+        self.assertEqual(brief["catalogs"], ["catalogos/feel.md"])
+        full["studies"] = []
+        self.assertEqual(game.brief_context(full, self.root, self.root / "full.json")["catalogs"], [])
+
     def test_unregistered_new_game_still_uses_the_starter(self):
         new_game = self.root / "games/new-game"
         self.assertIsNone(game.workspace_module(new_game))

@@ -17,8 +17,8 @@ O arquivo de entrada orienta; detalhes operacionais vivem nas referências.
 1. **Resolva o contexto uma vez.** Para um jogo identificável, execute
    `python3 scripts/game.py context <projeto> --focus <foco> --brief` a partir do
    diretório desta skill. O resumo traz `decide` (auditoria, documentação, escala,
-   gênero), as instruções a ler e `read_next`; o JSON completo fica no arquivo de
-   `full`, para abrir por chave quando a decisão pedir. Num workspace ligado, use
+   gênero), as instruções a ler, os catálogos do foco em `catalogs` e `read_next`; o
+   JSON completo fica em `full`, para abrir por chave. Num workspace ligado, use
    `python3 framework/scripts/game.py context ...`. Não repita na mesma sessão, salvo
    após mudança de base (`teach`, `document`, `direction-approved`) ou retomada.
    `<projeto>` aceita caminho, id do módulo, pasta final ou `aliases` do `workspace.json`;

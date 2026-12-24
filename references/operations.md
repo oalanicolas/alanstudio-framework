@@ -54,12 +54,12 @@ python3 scripts/game.py context <projeto> --focus <foco> [--stage <etapa>] [--ge
 `<projeto>` é um caminho; se ele não existir, o `context` procura no `workspace.json` pelo
 id do módulo, pela pasta final e pelos `aliases` do módulo, e registra a escolha em
 `resolution` (nome ambíguo ou desconhecido: `resolution.candidates`, sem adivinhar).
-`--brief` imprime um resumo de tela (`decide`, instruções, registros, estudos, continuidade,
+`--brief` imprime um resumo de tela (`decide`, instruções, registros, `catalogs`, estudos do vault, continuidade,
 Git, scripts, `read_next`) e grava o JSON completo em `output/context/<pasta>.json` da raiz,
 ou em `--out`; leia as demais chaves desse arquivo, uma por vez.
 
 Use `--brief` por padrão: o JSON completo passa de 40 KB e terminais de agente o cortam.
-Leia os AGENTS aplicáveis (`instructions`), `records`, os catálogos em `studies` e
+Leia os AGENTS aplicáveis (`instructions`), `records`, os catálogos do foco em `catalogs` e
 **somente** as referências em `read_next` (receita → pacote de plataforma → pacote de
 gênero). `decide` traz o que muda a conduta: auditoria, documentação, escala e gênero.
 Abra outra chave do arquivo em `full` quando o comando ou a decisão pedir: `production_bar`,

@@ -6292,6 +6292,8 @@ def brief_context(full, root, output):
     result["instructions"] = [short(path) for path in full.get("instructions") or []]
     records = [short(path) for path in full.get("records") or []]
     result["records"] = records[:10] + ([f"… mais {len(records) - 10} em records"] if len(records) > 10 else [])
+    # Catálogos do foco; `studies`, abaixo, são as notas do vault.
+    result["catalogs"] = [short(path) for path in full.get("studies") or []]
     order = {"estudo": 0, "padrao": 1, "aprendizado": 2, "plano": 3}
     notes = sorted(studies.get("notes") or [], key=lambda note: order.get(note.get("type"), len(order)))
     result["studies"] = {
@@ -8580,8 +8582,9 @@ def skill_install_fix(stale, source):
     paths = [Path(item["path"]) for item in stale]
     target = next((path for path in paths if path.parents[2].is_dir()), paths[0])
     folder = target.parent
-    # Vínculo quebrado ocupa o nome: só ele é trocado à força, nunca arquivo ou pasta de verdade.
-    if folder.is_dir():
+    # Só vínculo é trocado à força, nunca arquivo ou pasta de verdade. Vínculo vivo para outra
+    # cópia do framework também: escrever através dele alteraria aquela cópia.
+    if folder.is_dir() and not folder.is_symlink():
         tool = "ln -sf" if target.is_symlink() else "cp"
         return f"{tool} {shlex.quote(str(source))} {shlex.quote(str(target))}"
     return (f"mkdir -p {shlex.quote(str(folder.parent))} && ln {'-sfn' if folder.is_symlink() else '-s'} "
