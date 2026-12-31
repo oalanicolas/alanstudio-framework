@@ -98,6 +98,58 @@ class StopHookTest(unittest.TestCase):
         settings = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
         hook = settings["hooks"]["Stop"][0]["hooks"][0]
         self.assertTrue(Path(hook["args"][0].replace("${CLAUDE_PROJECT_DIR}", str(ROOT))).is_file())
+        deny = settings["hooks"]["PreToolUse"][0]["hooks"][0]
+        self.assertTrue(Path(deny["args"][0].replace("${CLAUDE_PROJECT_DIR}", str(ROOT))).is_file())
+
+
+class IrreversibleHookTest(unittest.TestCase):
+    """O bloqueio segue o efeito. A lista Bash() da semana passada deixava passar outra grafia."""
+
+    HOOK = ROOT / ".claude/hooks/deny-irreversible.py"
+
+    def decide(self, command):
+        payload = json.dumps({"tool_input": {"command": command}})
+        result = subprocess.run(
+            ["python3", str(self.HOOK)], input=payload, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        if not result.stdout.strip():
+            return None
+        body = json.loads(result.stdout)
+        return body["hookSpecificOutput"]["permissionDecision"]
+
+    def test_spellings_the_glob_list_missed_are_denied(self):
+        blocked = [
+            "git -C . clean -fd",
+            "git -C . restore .",
+            "git -C . checkout -- .",
+            "git -C . stash drop",
+            "git -C . stash clear",
+            "git --git-dir=.git push --force origin main",
+            "git push --force-with-lease origin main",
+            "git push origin +main",
+            "git checkout HEAD -- .",
+            "git stash drop",
+            "git stash clear",
+            "cd /tmp && git clean -fd",
+            "bash -c 'git -C . clean -fd'",
+            "gh pr merge 11",
+        ]
+        for command in blocked:
+            self.assertEqual(self.decide(command), "deny", command)
+
+    def test_reversible_commands_pass(self):
+        allowed = [
+            "git status",
+            "git push origin main",
+            "git checkout main",
+            "git stash",
+            "git stash pop",
+            "git reset HEAD",
+            "gh pr view 11",
+        ]
+        for command in allowed:
+            self.assertIsNone(self.decide(command), command)
 
 
 if __name__ == "__main__":

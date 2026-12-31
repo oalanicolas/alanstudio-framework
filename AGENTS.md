@@ -35,9 +35,11 @@ A suíte usa só a biblioteca padrão do Python; não há dependência para inst
 - **Skills do cérebro** vivem em `assets/cerebro/genealogia-jogos/.agents/skills/`;
   `.claude/skills/` ao lado só tem vínculos para elas.
 
-- **Comando sem volta é bloqueado** em `.claude/settings.json` (descartar trabalho, forçar push,
-  mesclar PR), porque ninguém está olhando numa sessão longa. Se um bloqueio atrapalhar, diga
-  qual; não procure outra forma de fazer o mesmo.
+- **Comando sem volta é bloqueado** pelo hook `.claude/hooks/deny-irreversible.py`
+  (descartar trabalho, forçar push, mesclar PR), inclusive com `git -C` e
+  `--force-with-lease`. As regras `Bash()` em `.claude/settings.json` cobrem a
+  grafia comum. Ninguém está olhando numa sessão longa. Se um bloqueio
+  atrapalhar, diga qual; não procure outra forma de fazer o mesmo.
 
 ## Antes de concluir
 

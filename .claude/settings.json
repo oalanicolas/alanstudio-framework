@@ -26,6 +26,21 @@
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/deny-irreversible.py"],
+            "timeout": 10,
+            "onFailure": "block",
+            "statusMessage": "Conferindo comando sem volta…"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
