@@ -73,9 +73,12 @@ class CerebroKitTest(unittest.TestCase):
         vinculos = KIT / "genealogia-jogos/.claude/skills"
         self.assertTrue(skills)
         self.assertEqual({p.name for p in vinculos.iterdir()}, skills)
+        origem = KIT / "genealogia-jogos/.agents/skills"
         for nome in skills:
-            self.assertTrue((vinculos / nome).is_symlink(), nome)
-            self.assertTrue((vinculos / nome / "SKILL.md").is_file(), nome)
+            vinculo = vinculos / nome
+            self.assertTrue(vinculo.is_symlink(), nome)
+            self.assertEqual(vinculo.resolve(), (origem / nome).resolve(), nome)
+            self.assertTrue((vinculo / "SKILL.md").is_file(), nome)
 
     def test_check_na_origem(self) -> None:
         r = _run(KIT, "check")
