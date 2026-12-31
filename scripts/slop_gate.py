@@ -241,7 +241,7 @@ def main() -> int:
 
     if args.update:
         baseline = load_baseline()
-        ceiling = baseline.get("ceiling") or {"skill_entry_lines": 160}
+        ceiling = baseline.get("ceiling") or {"skill_entry_lines": 140}
         payload = {
             "_comment": (
                 "Cliquet anti-slop. Estes números só podem DESCER. "

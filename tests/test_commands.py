@@ -66,7 +66,10 @@ class CommandCatalogTest(unittest.TestCase):
         operations = (game.FRAMEWORK / "references/operations.md").read_text(encoding="utf-8")
         for marker in ("## Preparação", "## Como decidir", "## Comandos", "## Roteamento", "## Fixar e desafixar"):
             self.assertIn(marker, text, marker)
-        self.assertLessEqual(len(text.splitlines()), 140)
+        teto = 140
+        self.assertLessEqual(len(text.splitlines()), teto)
+        baseline = json.loads((game.FRAMEWORK / "scripts/slop_baseline.json").read_text(encoding="utf-8"))
+        self.assertEqual(baseline["ceiling"]["skill_entry_lines"], teto)
         for reference in ("references/routing.md", "references/new-work.md", "references/craft-floor.md", "references/operations.md"):
             self.assertIn(reference, text)
         self.assertIn("## Leitura única de sinais", routing)

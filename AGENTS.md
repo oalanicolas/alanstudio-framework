@@ -15,7 +15,8 @@ python3 -m unittest tests.test_game.HarnessTest.<nome_do_teste>  # um teste
 Rode os testes do que mudou enquanto trabalha e o `check.py` uma vez, no fim: repetir teste
 verde não acrescenta prova. Mudança arriscada no harness pede mais. Em sessão na nuvem, um
 hook roda o `check.py` ao encerrar o turno se algum arquivo mudou.
-A suíte usa só a biblioteca padrão do Python; não há dependência para instalar.
+A suíte Python usa só a biblioteca padrão. A suíte inteira (`check.py`) também
+roda o starter e pede Node 20+ e npm; não há pacote Python para instalar.
 
 ## O que o código não deixa óbvio
 

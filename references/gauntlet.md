@@ -140,8 +140,9 @@ avance outra fatia independente autorizada; se não houver, registre o bloqueio 
 Não invente defeitos, testes, documentos ou tarefas para sustentar a execução.
 
 Uma sessão é suficiente para o modo básico. Revisão própria continua sendo revisão
-própria. Crítico independente é opcional, depende de autorização e execução isolada;
-recebe objetivo, critérios, diff e evidências, sem obrigação de concordar com o autor.
+própria. Um subagente de contexto limpo pode criticar o recorte sem nova autorização;
+envolver outra pessoa pede autorização. O crítico recebe objetivo, critérios, diff e
+evidências, sem obrigação de concordar com o autor.
 Papéis simulados no mesmo contexto não comprovam independência. Não se exige número
 fixo de agentes, pareceres, tokens, notas ou iterações.
 
