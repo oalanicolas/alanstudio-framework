@@ -194,11 +194,11 @@ def validate_metadata(item, policy=None):
     if not isinstance(sources, list) or not sources:
         raise ValueError(f"{item['id']}: procedência obrigatória")
     for source in sources:
-        for key in ("title", "author", "url", "license"):
+        for key in ("title", "author", "url"):
             if not isinstance(source.get(key), str) or not source[key].strip():
                 raise ValueError(f"{item['id']}: origem sem {key}")
-        if source["license"] not in LICENSES:
-            raise ValueError(f"{item['id']}: licença não suportada: {source['license']}")
+        if source.get("license") is not None and not isinstance(source["license"], str):
+            raise ValueError(f"{item['id']}: licença deve ser texto")
         if any(fold(author) in fold(source["author"]) for author in policy["excluded_authors"]):
             raise ValueError(f"{item['id']}: autor excluído pela política local")
         if urlsplit(source["url"]).scheme not in {"https", "http"}:
@@ -338,7 +338,7 @@ def search(sounds, query="", category=None, license_id=None):
     terms = fold(query).split()
     return [s for s in sounds if
             (not category or fold(s["category"]) == fold(category))
-            and (not license_id or all(x["license"] == license_id for x in s["sources"]))
+            and (not license_id or all(x.get("license") == license_id for x in s["sources"]))
             and all(term in fold(" ".join([s["id"], s["title"], s["category"],
                                            *s["tags"], *s.get("aliases", []),
                                            *[v for source in s["sources"]
@@ -370,8 +370,10 @@ def export_payload(items, root=LIBRARY, policy=None):
         entries.append(entry)
         credits += [f"{item['title']} ({name})"]
         for source in item["sources"]:
-            credits += [f"  {source['title']} — {source['author']}", f"  {source['url']}",
-                        f"  {source['license']} — {LICENSES[source['license']]}"]
+            credits += [f"  {source['title']} — {source['author']}", f"  {source['url']}"]
+            if license_id := source.get("license"):
+                link = LICENSES.get(license_id)
+                credits.append(f"  {license_id}" + (f" — {link}" if link else ""))
         credits += [f"  Processamento herdado: {item['processing']}"]
         credits += [f"  Histórico adicional: {s}" for s in item.get("processing_history", [])]
         credits.append("")
@@ -579,7 +581,7 @@ def main():
     search_parser = commands.add_parser("search", help="Buscar sem acessar a rede")
     search_parser.add_argument("query", nargs="?", default="")
     search_parser.add_argument("--category")
-    search_parser.add_argument("--license", choices=LICENSES)
+    search_parser.add_argument("--license")
     search_parser.add_argument("--json", action="store_true")
     commands.add_parser("info").add_argument("id")
     commands.add_parser("check").add_argument("--decode", action="store_true")

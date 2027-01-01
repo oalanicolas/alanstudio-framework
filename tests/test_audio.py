@@ -92,7 +92,7 @@ class AudioCatalogTests(unittest.TestCase):
         self.assertEqual(audio.search(sounds, "madeira metal"), [])
         self.assertEqual(audio.search(sounds, license_id="CC0-1.0"), [])
 
-    def test_style_is_a_local_policy_and_license_remains_required(self):
+    def test_style_is_a_local_policy(self):
         policy = {"allowed_styles": ["recorded"], "excluded_terms": ["8-bit"], "excluded_authors": ["Kenney"]}
         for key, value in [("style", "chiptune"), ("title", "8-bit click"), ("author", "Kenney")]:
             item = copy.deepcopy(self.item)
@@ -103,10 +103,23 @@ class AudioCatalogTests(unittest.TestCase):
             audio.validate_metadata(item)
             with self.assertRaises(ValueError):
                 audio.validate_metadata(item, policy)
-        item = copy.deepcopy(self.item)
-        item["sources"][0]["license"] = "unknown"
-        with self.assertRaisesRegex(ValueError, "licença"):
-            audio.validate_metadata(item)
+
+    def test_export_keeps_optional_source_metadata(self):
+        for label in (None, "", "studio-recording"):
+            with self.subTest(label=label):
+                item = copy.deepcopy(self.item)
+                source = item["sources"][0]
+                if label is None:
+                    del source["license"]
+                else:
+                    source["license"] = label
+                data = audio.export_payload([item], self.root)
+                self.assertEqual(data["passo-madeira-01.wav"], self.data)
+                self.assertEqual(json.loads(data["manifest.json"])["files"][0]["sources"], [source])
+                self.assertNotIn(b"creativecommons.org", data["CREDITS.txt"])
+                self.assertEqual(audio.search([item], license_id="CC0-1.0"), [])
+                if label:
+                    self.assertIn(label, data["CREDITS.txt"].decode())
 
     def test_select_missing_id_fails(self):
         with self.assertRaisesRegex(ValueError, "desconhecidos"):
