@@ -896,7 +896,7 @@ tiver curva, o `note` a anexa. Número no disco não é causa. A tabela de
 ofício que *descreve* o formato não conta como
 achado. O harness não assiste à sessão e não conta jogadores.
 
-Sem esse acervo, o catálogo vem vazio. A origem e a licença continuam obrigatórias.
+Sem esse acervo, o catálogo vem vazio. O catálogo mantém a origem e os créditos disponíveis.
 Estilos, fornecedores excluídos e piso técnico são [configuração do workspace](references/workspace-binding.md#áudio),
 preservando a direção sonora de cada jogo.
 Este repositório **não inclui** os arquivos de som.

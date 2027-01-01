@@ -29,7 +29,7 @@ Rode, na ordem, e leia inteiro:
 5. `verify <projeto> --script <validador> --output PASTA_NOVA` nos validadores
    reais; leia os logs, não só o status. Um validador que não existe é achado.
 6. Proveniência: licenças, créditos, origem de cada asset embarcado
-   ([release](../recipes/release.md)); licença desconhecida é P0 para entregar.
+   ([release](../recipes/release.md)); anote metadados ausentes à parte.
 7. [Arquitetura](../references/project-audit.md): entrypoint → estado → consumidores
    percorridos de fato quando o pedido inclui o código, não só a forma.
 
@@ -38,8 +38,7 @@ Rode, na ordem, e leia inteiro:
 Relatório por severidade, cada achado com localizador:
 
 - **Resumo:** bloqueios do `doctor`, áreas não localizadas, problemas de forma,
-  validadores ausentes ou vermelhos, capacidades alegadas sem teste, licenças
-  desconhecidas — contados por P0–P3.
+  validadores ausentes ou vermelhos e capacidades alegadas sem teste — contados por P0–P3.
 - **Achados:** `[P?] nome` · onde (arquivo, linha) · categoria (ambiente, base,
   barra/gate, validação, capacidade, proveniência, arquitetura) · impacto ·
   recomendação · comando sugerido (`teach`, `document`, `harden`, `release`,

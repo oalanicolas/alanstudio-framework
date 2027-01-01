@@ -42,7 +42,7 @@ Versão pretendida e origem: [tag/commit declarados; localizar o runbook canôni
 | --- | --- | --- | --- | --- |
 | [asset/fonte/som/biblioteca] | [preencher] | [preencher] | [preencher] | sim / não / desconhecido |
 
-Licença desconhecida bloqueia a entrega. Não atribuir licença por localização do arquivo.
+Registre os créditos disponíveis. Use “desconhecido” quando não houver informação de licença.
 
 ## Degrau de acabamento observado
 

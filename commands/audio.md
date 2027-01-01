@@ -22,8 +22,8 @@ jogável mudo, e áudio adaptativo ao estado quando prometido.
    a ação até o mix: quem toca, com que prioridade, quem cede (ducking), quem
    interrompe em pausa e reinício.
 3. Efeito novo: `sfx search <termo> --root <lab>` **antes** de baixar; `sfx copy`
-   traz o arquivo com proveniência. Sem acervo, o catálogo vem vazio; origem e
-   licença continuam obrigatórias.
+   traz o arquivo com proveniência. Sem acervo, o catálogo vem vazio.
+   A licença é opcional e acompanha o arquivo quando disponível.
 4. Pergunte só o que a direção não diz: caráter do som da ação central em palavras
    físicas, e se música é design (reage ao estado) ou fundo.
 

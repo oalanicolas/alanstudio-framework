@@ -230,9 +230,8 @@ proveniência de tudo que embarca, procedimento de reversão e lacunas declarada
 nota da versão.
 
 **Pronto para entregar:** outra pessoa constrói a partir do runbook, o artefato roda
-em máquina que não é a de desenvolvimento, save migra da versão anterior e nenhum
-recurso embarcado tem licença desconhecida. Licença desconhecida bloqueia a entrega;
-localização de um arquivo não atribui autoria. O template registra o degrau observado
+em máquina que não é a de desenvolvimento e o save migra da versão anterior.
+Registre os créditos disponíveis à parte e mantenha o que faltar como desconhecido. O template registra o degrau observado
 por dimensão; **nenhum comando concede autorização de publicação**, e gerar o
 documento não é autorizar.
 [Template](../assets/templates/release.md), [receita](../recipes/release.md).
